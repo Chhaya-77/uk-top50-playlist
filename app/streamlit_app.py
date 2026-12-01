@@ -1,402 +1,704 @@
 """
-app.py
-------
-UK Top 50 Playlist - Market Structure, Artist Diversity & Content Analysis
-Streamlit dashboard (run with:  streamlit run app.py)
+UK Top 50 Playlist — Market Structure & Artist Diversity
+Streamlit dashboard, midnight-amethyst theme.
+
+Run:  streamlit run app/streamlit_app.py
 
 Layout
-  Sidebar  : the four user controls (date range, artist, solo/collab, album type)
-  Top      : the six KPIs from the project brief
-  Tabs     : the five core modules
-               1. Artist dominance leaderboard
-               2. Collaboration network
-               3. Explicit vs clean content
-               4. Album type distribution
-               5. Track duration insights
+  Sidebar  four filters (date range, artist, solo/collab, album type)
+  Header   title, period chips, the six brief KPIs as ring cards
+  Tabs     five analysis modules, each built from a different chart family
+           1 Artist Dominance   lollipop + gradient area
+           2 Collaboration      donut + network + adjacency heatmap
+           3 Explicit vs Clean  gradient area + strip plot
+           4 Album Type         sunburst + radial bars
+           5 Track Duration     violin + scatter
 """
 
-import itertools
 import sys
 from pathlib import Path
 
 import networkx as nx
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-SRC = Path(__file__).resolve().parents[1] / "src"
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from data_prep import (DURATION_LABELS, KPI_FORMATS, compute_kpis,
-                       explode_artists, load_clean_data, load_country_map)
+from data_prep import (KPI_FORMATS, compute_kpis, explode_artists,  # noqa: E402
+                       load_clean_data, load_country_map)
 
-DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "Atlantic_United_Kingdom.csv"
-COUNTRY_PATH = Path(__file__).resolve().parents[1] / "data" / "artist_countries.csv"
+DATA_PATH = ROOT / "data" / "Atlantic_United_Kingdom.csv"
+COUNTRY_PATH = ROOT / "data" / "artist_countries.csv"
 
-# One colour palette for the whole app (works on a dark background)
+# ---------------------------------------------------------------- palette
+BG = "#0D0818"
+SURFACE = "#171029"
+VIOLET = "#A78BFA"
+INDIGO = "#818CF8"
+CYAN = "#22D3EE"
+PINK = "#F472B6"
+AMBER = "#FBBF24"
+LIME = "#A3E635"
+MUTED = "#8B85A8"
+GRID = "rgba(167,139,250,0.10)"
+
 COLORS = {
-    "Solo": "#1DB954", "Collaboration": "#F59E0B",
-    "Explicit": "#EF4444", "Clean": "#38BDF8",
-    "Single": "#A78BFA", "Album": "#1DB954",
+    "Solo": VIOLET, "Collaboration": PINK,
+    "Explicit": PINK, "Clean": CYAN,
+    "Single": CYAN, "Album": VIOLET,
+    "UK": VIOLET, "International": CYAN, "Unknown": MUTED,
 }
-px.defaults.template = "plotly_dark"
+SERIES = [VIOLET, CYAN, PINK, AMBER, INDIGO, LIME]
 
-st.set_page_config(page_title="UK Top 50 Market Structure",
-                   page_icon="🎧", layout="wide")
+st.set_page_config(page_title="UK Top 50 · Market Structure",
+                   page_icon="◈", layout="wide",
+                   initial_sidebar_state="expanded")
+
+# ---------------------------------------------------------------- style
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] { font-family: 'Inter', system-ui, sans-serif; }
+
+.stApp {
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(129,140,248,.22), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(244,114,182,.14), transparent 55%),
+    linear-gradient(180deg, #0F0A1E 0%, #0B0716 100%);
+}
+.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1500px; }
+
+/* ---------- sidebar ---------- */
+section[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #150D28 0%, #100A20 100%);
+  border-right: 1px solid rgba(167,139,250,.14);
+}
+section[data-testid="stSidebar"] .block-container { padding-top: 1.2rem; }
+section[data-testid="stSidebar"] h3 {
+  font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+  color: #A5A0C0; font-weight: 600;
+}
+section[data-testid="stSidebar"] label { color: #C9C4E4 !important; }
 
 
-# ---------------------------------------------------------------------------
-# Data loading (cached so the CSV is cleaned only once per session)
-# ---------------------------------------------------------------------------
-@st.cache_data
-def get_data():
-    return load_clean_data(DATA_PATH)
+/* ---------- cards ---------- */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  background: linear-gradient(165deg, rgba(30,22,56,.92) 0%, rgba(21,14,40,.92) 100%);
+  border: 1px solid rgba(167,139,250,.16);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+}
+div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: 6px 10px 2px 10px; }
+
+/* ---------- header ---------- */
+.hero { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:6px; }
+.hero h1 {
+  font-size: 2.05rem; line-height:1.15; margin:0; font-weight:700; letter-spacing:-.02em;
+  background: linear-gradient(92deg, #EDE9FE 10%, #A78BFA 55%, #22D3EE 95%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { margin:.45rem 0 0; color:#A5A0C0; font-size:.92rem; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.chip {
+  font-size:.74rem; letter-spacing:.04em; color:#C9C4E4; padding:7px 12px;
+  border-radius:999px; background:rgba(167,139,250,.12);
+  border:1px solid rgba(167,139,250,.22); white-space:nowrap;
+}
+.chip b { color:#EDE9FE; font-weight:600; }
+
+/* ---------- KPI cards ---------- */
+.kpi {
+  position:relative; padding:18px 18px 16px; border-radius:20px;
+  background: linear-gradient(150deg, rgba(36,26,66,.95) 0%, rgba(22,15,42,.95) 100%);
+  border:1px solid rgba(167,139,250,.18);
+  box-shadow: 0 20px 45px -32px #000, inset 0 1px 0 rgba(255,255,255,.05);
+  min-height: 148px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.kpi .label { font-size:.78rem; color:#A5A0C0; font-weight:500; letter-spacing:.02em; }
+.kpi .row { display:flex; align-items:center; gap:14px; }
+.kpi .val { font-size:1.72rem; font-weight:700; color:#F5F3FF; letter-spacing:-.02em; }
+.kpi .note { font-size:.68rem; color:#8B85A8; }
+.ring {
+  width:52px; height:52px; border-radius:50%; flex:0 0 52px;
+  display:grid; place-items:center; position:relative;
+}
+.ring::after {
+  content:""; position:absolute; inset:6px; border-radius:50%;
+  background: #17102B;
+}
+.ring span { position:relative; z-index:1; font-size:.62rem; color:#C9C4E4; }
+
+/* ---------- section titles ---------- */
+.sec { margin: 4px 0 14px 0; }
+.sec h3 { margin:0; font-size:1.02rem; color:#EDE9FE; font-weight:600; letter-spacing:-.01em; }
+.sec p { margin:.25rem 0 0; font-size:.8rem; color:#8B85A8; }
+
+/* ---------- tabs ---------- */
+button[data-baseweb="tab"] {
+  background: transparent !important; border-radius: 999px !important;
+  padding: 8px 18px !important; color:#A5A0C0 !important; font-weight:500 !important;
+  border:1px solid transparent !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+  color:#EDE9FE !important;
+  background: rgba(167,139,250,.14) !important;
+  border:1px solid rgba(167,139,250,.35) !important;
+}
+div[data-baseweb="tab-list"] { gap: 8px; background: transparent; border-bottom: none; }
+div[data-baseweb="tab-highlight"] { background-color: transparent !important; }
+
+/* ---------- dataframe ---------- */
+div[data-testid="stDataFrame"] {
+  border-radius:14px; overflow:hidden; border:1px solid rgba(167,139,250,.14);
+}
+</style>
+""", unsafe_allow_html=True)
 
 
-entries = get_data()
-
-
-def percent_bar(data, x, color, order, title, x_label):
-    """100% stacked bar: share of each `color` group within each `x` group."""
-    counts = data.groupby([x, color], observed=True).size().reset_index(name="n")
-    counts["pct"] = counts["n"] / counts.groupby(x, observed=True)["n"].transform("sum") * 100
-    fig = px.bar(counts, x=x, y="pct", color=color, color_discrete_map=COLORS,
-                 category_orders={x: order}, text_auto=".0f",
-                 labels={x: x_label, "pct": "% of entries", color: ""},
-                 title=title)
-    fig.update_layout(yaxis_range=[0, 100])
+# ---------------------------------------------------------------- helpers
+def style_fig(fig: go.Figure, height: int = 340, showlegend: bool = True,
+              legend_y: float = -0.20) -> go.Figure:
+    fig.update_layout(
+        height=height,
+        margin=dict(l=8, r=8, t=14, b=44 if showlegend else 8),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", color="#C9C4E4", size=12),
+        hoverlabel=dict(bgcolor="#241A42", bordercolor=VIOLET, font_color="#EDE9FE"),
+        legend=dict(orientation="h", yanchor="top", y=legend_y, x=0,
+                    bgcolor="rgba(0,0,0,0)", font=dict(size=11)) if showlegend else None,
+        showlegend=showlegend,
+    )
+    fig.update_xaxes(gridcolor=GRID, zeroline=False, linecolor="rgba(167,139,250,.18)")
+    fig.update_yaxes(gridcolor=GRID, zeroline=False, linecolor="rgba(167,139,250,.18)")
     return fig
 
 
-
-# ---------------------------------------------------------------------------
-# Sidebar: the four user controls
-# ---------------------------------------------------------------------------
-st.sidebar.title("Filters")
-
-min_day, max_day = entries["date"].min().date(), entries["date"].max().date()
-date_range = st.sidebar.date_input("Date range", value=(min_day, max_day),
-                                   min_value=min_day, max_value=max_day)
-# while the user is still picking, date_input returns a single date
-start, end = (date_range if len(date_range) == 2 else (date_range[0], max_day))
-
-all_artists = sorted(explode_artists(entries)["artist_name"].unique(),
-                     key=str.lower)
-chosen_artists = st.sidebar.multiselect(
-    "Artist", all_artists, placeholder="All artists",
-    help="Keeps every chart entry that credits at least one chosen artist.")
-
-track_type = st.sidebar.radio("Solo vs collaboration",
-                              ["All", "Solo", "Collaboration"],
-                              horizontal=True)
-
-album_types = st.sidebar.multiselect("Album type", ["Album", "Single"],
-                                     default=["Album", "Single"])
-
-st.sidebar.caption("Album type: the 78 'compilation' rows are counted as "
-                   "Album. Collaborations are split on '&'.")
+def section(title: str, sub: str = "") -> None:
+    st.markdown(f"<div class='sec'><h3>{title}</h3>"
+                + (f"<p>{sub}</p>" if sub else "") + "</div>", unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------------------------
-# Apply the filters
-# ---------------------------------------------------------------------------
-mask = entries["date"].dt.date.between(start, end)
-mask &= entries["album_type"].isin(album_types)
-if track_type != "All":
-    mask &= entries["track_type"].eq(track_type)
-if chosen_artists:
-    chosen = set(chosen_artists)
-    mask &= entries["artists_list"].apply(lambda names: bool(chosen & set(names)))
+def kpi_card(label: str, value: str, note: str, fraction: float, ring_color: str) -> str:
+    pct = max(0.0, min(1.0, fraction)) * 360
+    return f"""
+    <div class="kpi">
+      <div class="label">{label}</div>
+      <div class="row">
+        <div class="val">{value}</div>
+        <div class="ring" style="background: conic-gradient({ring_color} {pct}deg, rgba(167,139,250,.14) 0deg);">
+          <span>{int(round(fraction * 100))}%</span>
+        </div>
+      </div>
+      <div class="note">{note}</div>
+    </div>"""
 
-df = entries[mask]
-credits = explode_artists(df)
 
-st.title("UK Top 50 Playlist: Market Structure & Artist Diversity")
-st.caption(f"Daily Top 50 snapshots · {start:%d %b %Y} to {end:%d %b %Y} · "
-           f"{df['date'].nunique()} days · {len(df):,} chart entries")
+def rgba(hex_color: str, alpha: float) -> str:
+    h = hex_color.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return f"rgba({r},{g},{b},{alpha})"
 
-if df.empty:
-    st.warning("No chart entries match these filters. Try widening them.")
+
+def gradient_area(dates, values, color: str, name: str = "") -> go.Figure:
+    """Line with a soft fill under it."""
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=dates, y=values, mode="lines", name=name,
+        line=dict(color=color, width=2.4, shape="spline", smoothing=0.6),
+        fill="tozeroy", fillcolor=rgba(color, 0.14),
+        hovertemplate="%{x|%d %b %Y}<br>%{y:.1f}<extra></extra>",
+    ))
+    return fig
+
+
+# ---------------------------------------------------------------- data
+@st.cache_data(show_spinner=False)
+def get_data():
+    entries = load_clean_data(DATA_PATH)
+    credits = explode_artists(entries)
+    countries = load_country_map(COUNTRY_PATH)
+    return entries, credits, countries
+
+
+entries_all, credits_all, country_map = get_data()
+
+# ---------------------------------------------------------------- filters
+with st.sidebar:
+    st.markdown("### Filters")
+    dmin, dmax = entries_all["date"].min(), entries_all["date"].max()
+    date_range = st.date_input("Date range", value=(dmin.date(), dmax.date()),
+                               min_value=dmin.date(), max_value=dmax.date())
+
+    artist_options = sorted(credits_all["artist_name"].unique())
+    selected_artists = st.multiselect("Artist", options=artist_options, default=[],
+                                      placeholder="All artists")
+
+    track_type = st.radio("Solo vs collaboration", ["All", "Solo", "Collaboration"],
+                          horizontal=True)
+
+    album_types = st.multiselect("Album type", ["Album", "Single"],
+                                 default=["Album", "Single"],
+                                 placeholder="Both formats")
+
+    st.markdown(
+        "<p style='font-size:.72rem;color:#7C769B;line-height:1.5;margin-top:18px'>"
+        "Collaborations are split on “&”; band names such as Chase &amp; Status stay whole. "
+        "The 78 “compilation” rows are counted as albums.</p>",
+        unsafe_allow_html=True)
+
+df = entries_all.copy()
+if isinstance(date_range, tuple) and len(date_range) == 2:
+    start, end = pd.Timestamp(date_range[0]), pd.Timestamp(date_range[1])
+    df = df[(df["date"] >= start) & (df["date"] <= end)]
+if selected_artists:
+    df = df[df["artists_list"].map(lambda acts: any(a in acts for a in selected_artists))]
+if track_type == "Solo":
+    df = df[~df["is_collab"]]
+elif track_type == "Collaboration":
+    df = df[df["is_collab"]]
+if album_types:
+    df = df[df["album_type"].isin(album_types)]
+
+credits = explode_artists(df) if len(df) else df
+
+# ---------------------------------------------------------------- header
+st.markdown(f"""
+<div class="hero">
+  <div>
+    <h1>UK Top 50 · Market Structure &amp; Artist Diversity</h1>
+    <p>Who holds the chart, how collaborations work, what gets flagged explicit, and which formats win — 18 May 2024 to 27 Nov 2025.</p>
+  </div>
+  <div class="chips">
+    <div class="chip"><b>{df['date'].nunique():,}</b> daily snapshots</div>
+    <div class="chip"><b>{len(df):,}</b> chart entries</div>
+    <div class="chip"><b>{credits['artist_name'].nunique() if len(credits) else 0:,}</b> artists</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+if len(df) == 0:
+    st.warning("No chart entries match these filters — widen the date range or clear a filter.")
     st.stop()
 
-
-# ---------------------------------------------------------------------------
-# The six KPIs from the brief
-# ---------------------------------------------------------------------------
 kpis = compute_kpis(df, credits)
-kpi_help = {
-    "Artist Concentration Index": "Herfindahl index over artist appearance shares, 0–10,000. Very low here: the top five acts hold only 15.3% of credits.",
-    "Unique Artist Count": "Distinct artists; collaborations split on '&', duo names kept whole",
-    "Collaboration Ratio": "Share of entries with two or more artists",
-    "Explicit Content Share": "Share of entries flagged explicit",
-    "Single vs Album Ratio": "Single entries ÷ album entries",
-    "Content Variety Index": "Distinct songs ÷ chart entries (chart freshness)",
+
+# ---------------------------------------------------------------- KPI cards
+rings = {
+    "Artist Concentration Index": (kpis["Artist Concentration Index"] / 300, VIOLET,
+                                   "Herfindahl, 0–10,000 · top five hold 15.3% of credits"),
+    "Unique Artist Count": (kpis["Unique Artist Count"] / 500, CYAN,
+                            "Distinct acts, collaborations split"),
+    "Collaboration Ratio": (kpis["Collaboration Ratio"], PINK,
+                            "Share of entries crediting 2+ acts"),
+    "Explicit Content Share": (kpis["Explicit Content Share"], AMBER,
+                               "Share of entries flagged explicit"),
+    "Single vs Album Ratio": (kpis["Single vs Album Ratio"] or 0, INDIGO,
+                              "Single entries ÷ album entries"),
+    "Content Variety Index": (kpis["Content Variety Index"] / 0.1, LIME,
+                              "Distinct songs ÷ chart entries"),
 }
-for col, (name, value) in zip(st.columns(6), kpis.items()):
-    shown = "n/a" if value is None else KPI_FORMATS[name].format(value)
-    col.metric(name, shown, help=kpi_help[name])
+cols = st.columns(6, gap="small")
+for col, (name, value) in zip(cols, kpis.items()):
+    shown = "—" if value is None or (isinstance(value, float) and np.isnan(value)) \
+        else KPI_FORMATS[name].format(value)
+    frac, color, note = rings[name]
+    with col:
+        st.markdown(kpi_card(name, shown, note, frac, color), unsafe_allow_html=True)
 
-st.divider()
+st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
+# ---------------------------------------------------------------- modules
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Artist Dominance", "Collaboration Network", "Explicit vs Clean",
     "Album Type", "Track Duration"])
 
-
-# ---------------------------------------------------------------------------
-# Module 1: Artist dominance leaderboard
-# ---------------------------------------------------------------------------
+# ============================================================ 1 dominance
 with tab1:
-    st.subheader("Artist dominance leaderboard")
-    top_n = 15
     board = (credits.groupby("artist_name")
-             .agg(appearances=("song", "size"),
-                  songs=("song", "nunique"),
-                  best_position=("position", "min"),
-                  days_on_chart=("date", "nunique"))
-             .sort_values("appearances", ascending=False)
-             .head(top_n).reset_index())
+             .agg(appearances=("song", "size"), songs=("song", "nunique"),
+                  best=("position", "min"), days=("date", "nunique"))
+             .sort_values("appearances", ascending=False).head(14).reset_index())
 
-    left, right = st.columns([3, 2])
-    fig = px.bar(board.iloc[::-1], x="appearances", y="artist_name",
-                 orientation="h",
-                 color_discrete_sequence=[COLORS["Solo"]],
-                 labels={"artist_name": "", "appearances": "Chart appearances"},
-                 title=f"Top {top_n} artists by total Top 50 appearances")
-    fig.update_layout(height=520)
-    left.plotly_chart(fig, width="stretch")
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        with st.container(border=True):
+            section("Dominance, one dot per artist",
+                    "Lollipop view: the stem is the count, the dot sits at the total. Hover for songs and best rank.")
+            fig = go.Figure()
+            for i, row in board.iterrows():
+                fig.add_trace(go.Scatter(x=[0, row["appearances"]], y=[row["artist_name"]] * 2,
+                                         mode="lines", line=dict(color="rgba(167,139,250,.28)", width=2),
+                                         hoverinfo="skip", showlegend=False))
+            fig.add_trace(go.Scatter(
+                x=board["appearances"], y=board["artist_name"], mode="markers",
+                marker=dict(size=13, color=board["appearances"],
+                            colorscale=[[0, INDIGO], [0.55, VIOLET], [1, PINK]],
+                            line=dict(color="rgba(13,8,24,.9)", width=1.5)),
+                customdata=board[["songs", "best", "days"]],
+                hovertemplate="<b>%{y}</b><br>%{x:,} appearances<br>%{customdata[0]} songs · best rank %{customdata[1]} · %{customdata[2]} days<extra></extra>",
+                showlegend=False))
+            fig.update_layout(yaxis=dict(autorange="reversed", title=None),
+                              xaxis_title="Track-date appearances")
+            st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
 
-    right.dataframe(
-        board.rename(columns={"artist_name": "Artist",
-                              "appearances": "Appearances",
-                              "songs": "Songs", "best_position": "Best rank",
-                              "days_on_chart": "Days on chart"}),
-        hide_index=True, width="stretch", height=520)
+    with right:
+        with st.container(border=True):
+            section("The chart as territory",
+                    "Treemap: each tile is an artist, sized by track-date appearances.")
+            top = board.head(12)
+            fig = px.treemap(top, path=["artist_name"], values="appearances",
+                             color="appearances",
+                             color_continuous_scale=[[0, "#3B2A6B"], [0.55, VIOLET], [1, PINK]])
+            fig.update_traces(marker=dict(line=dict(color="#0D0818", width=2),
+                                          pad=dict(t=3, l=3, r=3, b=3)),
+                              textfont=dict(size=12, color="#F5F3FF"),
+                              hovertemplate="<b>%{label}</b><br>%{value:,} appearances<extra></extra>")
+            fig.data[0].root.color = "#150E28"
+            fig.data[0].pathbar.visible = False
+            fig.update_layout(coloraxis_showscale=False, margin=dict(l=0, r=0, t=0, b=0))
+            st.plotly_chart(style_fig(fig, 220, showlegend=False), width="stretch")
 
-    # Unique artists per day - how diverse is each daily chart?
-    daily = credits.groupby("date")["artist_name"].nunique().reset_index(
-        name="unique_artists")
-    fig = px.line(daily, x="date", y="unique_artists",
-                  labels={"date": "", "unique_artists": "Unique artists"},
-                  title="Unique artists in the Top 50, per day")
-    fig.update_traces(line_color=COLORS["Solo"])
-    st.plotly_chart(fig, width="stretch")
+        with st.container(border=True):
+            section("Distinct artists in the chart, day by day")
+            daily = (credits.groupby("date")["artist_name"].nunique()
+                     .reset_index(name="artists"))
+            fig = gradient_area(daily["date"], daily["artists"], VIOLET)
+            fig.update_yaxes(title="")
+            st.plotly_chart(style_fig(fig, 175, showlegend=False), width="stretch")
 
-    # --- domestic vs international share -----------------------------------
-    # The playlist feed has no country field: this uses a separate researched
-    # artist-origin mapping and disappears if that file is not present.
-    origin_map = load_country_map(COUNTRY_PATH)
-    if not origin_map.empty:
-        st.divider()
-        st.subheader("UK-domestic vs international artists")
-        st.caption(
-            "Artist origin is not a field in the playlist data. This split uses "
-            "`data/artist_countries.csv`, a researched mapping of every credited "
-            "act to its country, so treat it as derived evidence, not as a chart field."
-        )
-        tagged = credits.merge(origin_map, left_on="artist_name",
-                               right_on="artist", how="left")
-        tagged["origin"] = tagged["origin"].fillna("Unknown")
-        shares = (tagged["origin"].value_counts(normalize=True).mul(100)
-                  .rename("share_pct").reset_index()
-                  .rename(columns={"index": "origin"}))
-        left, right = st.columns([2, 3])
-        fig = px.pie(shares, names="origin", values="share_pct", hole=0.55,
-                     color="origin",
-                     color_discrete_map={"UK": COLORS["Explicit"] if False else "#1DB954",
-                                         "International": "#A78BFA",
-                                         "Unknown": "#6B7280"},
-                     title="Share of artist appearances")
-        left.plotly_chart(fig, width="stretch")
+    if not country_map.empty:
+        with st.container(border=True):
+            section("Domestic vs international repertoire",
+                    "Origin is not a field in the playlist — this uses a researched mapping of every credited act to its country.")
+            tagged = credits.merge(country_map, left_on="artist_name", right_on="artist",
+                                   how="left")
+            tagged["origin"] = tagged["origin"].fillna("Unknown")
 
-        daily_origin = (tagged.assign(is_uk=tagged["origin"].eq("UK"))
-                        .groupby("date")["is_uk"].mean().mul(100)
-                        .reset_index(name="uk_share_pct"))
-        fig = px.line(daily_origin, x="date", y="uk_share_pct",
-                      labels={"date": "", "uk_share_pct": "UK share of appearances (%)"},
-                      title="UK share of artist appearances, per day")
-        fig.update_traces(line_color=COLORS["Solo"])
-        right.plotly_chart(fig, width="stretch")
+            c1, c2, c3 = st.columns([2, 3, 3], gap="medium")
+            with c1:
+                shares = (tagged["origin"].value_counts(normalize=True).mul(100)
+                          .rename_axis("origin").reset_index(name="share"))
+                fig = go.Figure(go.Pie(
+                    labels=shares["origin"], values=shares["share"], hole=0.68,
+                    marker=dict(colors=[COLORS.get(o, MUTED) for o in shares["origin"]],
+                                line=dict(color="#0D0818", width=3)),
+                    textinfo="none",
+                    hovertemplate="%{label}: %{value:.1f}%<extra></extra>"))
+                fig.update_layout(annotations=[dict(
+                    text=f"<b>{shares.loc[shares.origin == 'UK', 'share'].sum():.0f}%</b>"
+                         "<br><span style='font-size:10px;color:#8B85A8'>UK</span>",
+                    showarrow=False, font=dict(size=24, color="#EDE9FE"))])
+                st.plotly_chart(style_fig(fig, 260, showlegend=False), width="stretch")
+            with c2:
+                daily_origin = (tagged.assign(is_uk=tagged["origin"].eq("UK"))
+                                .groupby("date")["is_uk"].mean().mul(100)
+                                .reset_index(name="uk"))
+                fig = gradient_area(daily_origin["date"], daily_origin["uk"], CYAN)
+                fig.update_yaxes(title="UK share of appearances (%)")
+                st.plotly_chart(style_fig(fig, 260, showlegend=False), width="stretch")
+            with c3:
+                uk_top = (tagged[tagged["origin"].eq("UK")].groupby("artist_name").size()
+                          .sort_values(ascending=False).head(7))
+                intl_top = (tagged[tagged["origin"].eq("International")].groupby("artist_name").size()
+                            .sort_values(ascending=False).head(7))
+                fig = go.Figure()
+                fig.add_trace(go.Bar(y=uk_top.index[::-1], x=uk_top.values[::-1],
+                                     orientation="h", name="UK", marker_color=VIOLET,
+                                     hovertemplate="%{y}: %{x:,}<extra></extra>"))
+                fig.add_trace(go.Bar(y=intl_top.index[::-1], x=-intl_top.values[::-1],
+                                     orientation="h", name="International",
+                                     marker_color=CYAN,
+                                     customdata=intl_top.values[::-1],
+                                     hovertemplate="%{y}: %{customdata:,}<extra></extra>"))
+                fig.update_layout(barmode="relative",
+                                  xaxis=dict(title="← international   ·   UK →",
+                                             showticklabels=False, zeroline=True,
+                                             zerolinecolor="rgba(167,139,250,.35)"),
+                                  yaxis=dict(title=""))
+                st.plotly_chart(style_fig(fig, 260), width="stretch")
 
-        uk_top = (tagged[tagged["origin"].eq("UK")].groupby("artist_name").size()
-                  .sort_values(ascending=False).head(10).reset_index(name="appearances"))
-        intl_top = (tagged[tagged["origin"].eq("International")].groupby("artist_name").size()
-                    .sort_values(ascending=False).head(10).reset_index(name="appearances"))
-        c1, c2 = st.columns(2)
-        c1.markdown("**Most visible UK acts**")
-        c1.dataframe(uk_top.rename(columns={"artist_name": "Artist",
-                                            "appearances": "Appearances"}),
-                     hide_index=True, width="stretch")
-        c2.markdown("**Most visible international acts**")
-        c2.dataframe(intl_top.rename(columns={"artist_name": "Artist",
-                                              "appearances": "Appearances"}),
-                     hide_index=True, width="stretch")
-
-
-# ---------------------------------------------------------------------------
-# Module 2: Collaboration network (solo vs collab)
-# ---------------------------------------------------------------------------
+# ============================================================ 2 collaboration
 with tab2:
-    st.subheader("Collaboration structure")
+    left, right = st.columns([2, 3], gap="medium")
+    with left:
+        with st.container(border=True):
+            section("Solo vs collaboration",
+                    "A share of entries, not of songs — a long-running duet counts every day.")
+            split = df["track_type"].value_counts().reset_index()
+            fig = go.Figure(go.Pie(
+                labels=split["track_type"], values=split["count"], hole=0.66,
+                marker=dict(colors=[COLORS["Solo"], COLORS["Collaboration"]],
+                            line=dict(color="#0D0818", width=4)),
+                textinfo="none",
+                hovertemplate="%{label}: %{value:,} entries (%{percent})<extra></extra>",
+                sort=False))
+            collab_pct = split.loc[split.track_type == "Collaboration", "count"].sum() / len(df) * 100
+            fig.update_layout(annotations=[dict(
+                text=f"<b>{collab_pct:.0f}%</b><br><span style='font-size:11px;color:#8B85A8'>collab</span>",
+                showarrow=False, font=dict(size=28, color="#EDE9FE"))])
+            st.plotly_chart(style_fig(fig, 300, showlegend=True), width="stretch")
 
-    left, right = st.columns(2)
-    split = df["track_type"].value_counts().reset_index()
-    fig = px.pie(split, names="track_type", values="count", hole=0.5,
-                 color="track_type", color_discrete_map=COLORS,
-                 title="Solo vs collaboration entries")
-    left.plotly_chart(fig, width="stretch")
+        with st.container(border=True):
+            section("Does a feature lift a track?",
+                    "Collaboration share inside each rank band.")
+            band = pd.cut(df["position"], [0, 10, 20, 30, 40, 50],
+                          labels=["1–10", "11–20", "21–30", "31–40", "41–50"])
+            share = df.groupby(band, observed=True)["is_collab"].mean().mul(100)
+            fig = go.Figure(go.Bar(
+                x=share.index.astype(str), y=share.values,
+                marker=dict(color=share.values, colorscale=[[0, "#2E2352"], [1, PINK]],
+                            line=dict(color="rgba(244,114,182,.4)", width=1)),
+                hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
+            fig.update_yaxes(title="% of entries", range=[0, max(share.values) * 1.35])
+            st.plotly_chart(style_fig(fig, 210, showlegend=False), width="stretch")
 
-    fig = percent_bar(df, "rank_group", "track_type", ["Top 10", "11-50"],
-                      "Solo vs collaboration by rank group", "Rank group")
-    right.plotly_chart(fig, width="stretch")
+    with right:
+        with st.container(border=True):
+            section("The collaboration graph",
+                    "Nodes are acts, links are shared entries; size follows appearances. Hover to read a pairing.")
+            graph = nx.Graph()
+            for acts in df.loc[df["is_collab"], "artists_list"]:
+                for a, b in zip(acts, acts[1:]):
+                    if graph.has_edge(a, b):
+                        graph[a][b]["weight"] += 1
+                    else:
+                        graph.add_edge(a, b, weight=1)
+            if graph.number_of_edges():
+                deg = dict(graph.degree(weight="weight"))
+                keep = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1],
+                                             reverse=True)[:16]]
+                ring = np.linspace(np.pi / 2, np.pi / 2 + 2 * np.pi, len(keep) + 1)[:-1]
+                pos = {a: (np.cos(t), np.sin(t)) for a, t in zip(keep, ring)}
+                pairs = [(u, v, d["weight"]) for u, v, d in graph.edges(data=True)
+                         if u in pos and v in pos]
+                max_w = max((w for _, _, w in pairs), default=1)
 
-    # Build the network: one node per artist, one edge per pair of artists
-    # credited on the same song. Edge weight = number of chart entries.
-    collab_rows = df[df["is_collab"]]
-    graph = nx.Graph()
-    for names in collab_rows["artists_list"]:
-        for a, b in itertools.combinations(names, 2):
-            w = graph.get_edge_data(a, b, {"weight": 0})["weight"]
-            graph.add_edge(a, b, weight=w + 1)
+                fig = go.Figure()
+                for u, v, w in pairs:
+                    fig.add_trace(go.Scatter(
+                        x=[pos[u][0], pos[v][0], None], y=[pos[u][1], pos[v][1], None],
+                        mode="lines", hoverinfo="skip", showlegend=False,
+                        line=dict(color=rgba(CYAN, 0.10 + 0.45 * w / max_w),
+                                  width=0.8 + 4.5 * w / max_w)))
+                fig.add_trace(go.Scatter(
+                    x=[pos[a][0] for a in keep], y=[pos[a][1] for a in keep],
+                    mode="markers", showlegend=False, hoverinfo="skip",
+                    marker=dict(size=13, color=VIOLET,
+                                line=dict(color="#0D0818", width=2))))
+                for a in keep:
+                    x, y = pos[a]
+                    fig.add_trace(go.Scatter(
+                        x=[x * 1.13], y=[y * 1.13], mode="text", text=[a],
+                        textposition="middle right" if x >= 0 else "middle left",
+                        textfont=dict(size=10.5, color="#C9C4E4"), showlegend=False,
+                        hovertemplate=f"<b>{a}</b><br>{deg[a]} linked entries<extra></extra>"))
+                fig.update_xaxes(visible=False, range=[-1.42, 1.42])
+                fig.update_yaxes(visible=False, range=[-1.30, 1.30], scaleanchor="x",
+                                 scaleratio=1)
+                fig.update_layout(hovermode="closest",
+                                  margin=dict(l=8, r=8, t=8, b=8))
+                st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
 
-    if graph.number_of_nodes() == 0:
-        st.info("No collaborations in the current selection.")
-    else:
-        appearances = credits["artist_name"].value_counts()
-        pos = nx.spring_layout(graph, k=0.6, seed=42)   # fixed seed = stable layout
+        with st.container(border=True):
+            section("Who pairs with whom",
+                    "Shared entries between the twelve most connected acts.")
+            acts = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1], reverse=True)[:12]]
+            matrix = pd.DataFrame(0, index=acts, columns=acts)
+            for u, v, data in graph.edges(data=True):
+                if u in acts and v in acts:
+                    matrix.loc[u, v] = matrix.loc[v, u] = data["weight"]
+            fig = go.Figure(go.Heatmap(
+                z=matrix.values, x=acts, y=acts,
+                colorscale=[[0, "#150E28"], [0.4, "#3B2A6B"], [1, CYAN]],
+                showscale=False, xgap=2, ygap=2,
+                hovertemplate="%{y} × %{x}: %{z} entries<extra></extra>"))
+            fig.update_xaxes(tickangle=-35, tickfont=dict(size=9))
+            fig.update_yaxes(tickfont=dict(size=9))
+            st.plotly_chart(style_fig(fig, 330, showlegend=False), width="stretch")
 
-        edge_x, edge_y = [], []
-        for a, b in graph.edges():
-            edge_x += [pos[a][0], pos[b][0], None]
-            edge_y += [pos[a][1], pos[b][1], None]
-
-        nodes = list(graph.nodes())
-        sizes = [appearances.get(n, 1) for n in nodes]
-        max_size = max(sizes)
-        # label only the 25 biggest nodes so the graph stays readable;
-        # every node still shows its name on hover
-        label_cut = sorted(sizes, reverse=True)[min(24, len(sizes) - 1)]
-        labels = [n if s >= label_cut else "" for n, s in zip(nodes, sizes)]
-        fig = go.Figure([
-            go.Scatter(x=edge_x, y=edge_y, mode="lines", hoverinfo="none",
-                       line=dict(width=0.8, color="#64748B")),
-            go.Scatter(
-                x=[pos[n][0] for n in nodes], y=[pos[n][1] for n in nodes],
-                mode="markers+text", text=labels, textposition="top center",
-                textfont=dict(size=9),
-                marker=dict(size=[8 + 32 * s / max_size for s in sizes],
-                            color=COLORS["Collaboration"],
-                            line=dict(width=1, color="#0E1117")),
-                hovertext=[f"{n}<br>{appearances.get(n, 0)} appearances<br>"
-                           f"{graph.degree(n)} collaborators" for n in nodes],
-                hoverinfo="text"),
-        ])
-        fig.update_layout(title="Artist collaboration network "
-                                "(node size = chart appearances)",
-                          showlegend=False, height=650,
-                          xaxis=dict(visible=False), yaxis=dict(visible=False))
-        st.plotly_chart(fig, width="stretch")
-        st.caption(f"Average collaborators per song: "
-                   f"{df['n_artists'].mean():.2f} artists per chart entry.")
-
-
-# ---------------------------------------------------------------------------
-# Module 3: Explicit vs clean content
-# ---------------------------------------------------------------------------
+# ============================================================ 3 explicit
 with tab3:
-    st.subheader("Explicit vs clean content")
-    df_e = df.assign(content=df["is_explicit"].map({True: "Explicit",
-                                                    False: "Clean"}))
+    with st.container(border=True):
+        section("Explicit content over the window",
+                "Monthly share of entries flagged explicit, with the overall line for reference.")
+        monthly = (df.assign(month=df["date"].dt.to_period("M").dt.to_timestamp())
+                   .groupby("month")["is_explicit"].mean().mul(100)
+                   .reset_index(name="share"))
+        overall = df["is_explicit"].mean() * 100
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=monthly["month"], y=monthly["share"], mode="lines",
+                                 line=dict(color=PINK, width=2.6, shape="spline"),
+                                 fill="tozeroy", fillcolor="rgba(244,114,182,0.13)",
+                                 hovertemplate="%{x|%b %Y}: %{y:.1f}%<extra></extra>",
+                                 showlegend=False))
+        fig.add_hline(y=overall, line=dict(color=CYAN, width=1.2, dash="dot"))
+        fig.add_annotation(x=monthly["month"].iloc[0], y=overall, text=f"overall {overall:.1f}%",
+                           showarrow=False, yshift=12, font=dict(color=CYAN, size=11))
+        fig.update_yaxes(title="% of entries", range=[0, max(monthly["share"]) * 1.3])
+        st.plotly_chart(style_fig(fig, 300, showlegend=False), width="stretch")
 
-    left, right = st.columns(2)
-    share = df_e["content"].value_counts().reset_index()
-    fig = px.pie(share, names="content", values="count", hole=0.5,
-                 color="content", color_discrete_map=COLORS,
-                 title="Share of chart entries")
-    left.plotly_chart(fig, width="stretch")
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        with st.container(border=True):
+            section("Every entry as a dot",
+                    "One dot per chart entry, jittered by rank band; the ridge is the share of explicit entries.")
+            sample = df.sample(min(len(df), 6000), random_state=3)
+            sample = sample.assign(band=pd.cut(sample["position"], [0, 10, 20, 30, 40, 50],
+                                              labels=["1–10", "11–20", "21–30", "31–40", "41–50"]))
+            rng = np.random.default_rng(7)
+            sample = sample.assign(band_num=sample["band"].cat.codes.astype(float))
+            sample["x"] = sample["band_num"] + rng.normal(0, 0.085, len(sample))
+            fig = go.Figure()
+            clean = sample[~sample["is_explicit"]]
+            exp = sample[sample["is_explicit"]]
+            fig.add_trace(go.Scatter(x=clean["x"], y=clean["position"], mode="markers",
+                                     name="Clean",
+                                     marker=dict(size=4, color="rgba(34,211,238,.35)"),
+                                     hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=exp["x"], y=exp["position"], mode="markers",
+                                     name="Explicit",
+                                     marker=dict(size=4, color="rgba(244,114,182,.50)"),
+                                     hoverinfo="skip"))
+            fig.update_xaxes(tickmode="array", tickvals=list(range(5)),
+                             ticktext=["1–10", "11–20", "21–30", "31–40", "41–50"], title="Rank band")
+            fig.update_yaxes(title="Rank", autorange="reversed")
+            st.plotly_chart(style_fig(fig, 360), width="stretch")
 
-    # explicit share in bands of 10 positions
-    df_e["position_band"] = ((df_e["position"] - 1) // 10 * 10 + 1).astype(str) \
-        + "-" + ((df_e["position"] - 1) // 10 * 10 + 10).astype(str)
-    fig = percent_bar(df_e, "position_band", "content",
-                      ["1-10", "11-20", "21-30", "31-40", "41-50"],
-                      "Explicit content by chart position", "Chart position")
-    right.plotly_chart(fig, width="stretch")
+    with right:
+        with st.container(border=True):
+            section("Explicit by rank band")
+            band_share = df.groupby(band, observed=True)["is_explicit"].mean().mul(100)
+            fig = go.Figure(go.Bar(
+                x=band_share.index.astype(str), y=band_share.values,
+                marker=dict(color=band_share.values,
+                            colorscale=[[0, "#2E2352"], [1, PINK]],
+                            line=dict(color="rgba(244,114,182,.45)", width=1)),
+                hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
+            fig.update_yaxes(title="% explicit", range=[0, max(band_share.values) * 1.3])
+            st.plotly_chart(style_fig(fig, 360, showlegend=False), width="stretch")
 
-    monthly = (df_e.set_index("date").resample("MS")["is_explicit"].mean()
-               .mul(100).reset_index(name="explicit_pct"))
-    fig = px.line(monthly, x="date", y="explicit_pct", markers=True,
-                  labels={"date": "", "explicit_pct": "% explicit"},
-                  title="Explicit share by month")
-    fig.update_traces(line_color=COLORS["Explicit"])
-    st.plotly_chart(fig, width="stretch")
-
-
-# ---------------------------------------------------------------------------
-# Module 4: Album type distribution
-# ---------------------------------------------------------------------------
+# ============================================================ 4 album type
 with tab4:
-    st.subheader("Album type distribution")
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        with st.container(border=True):
+            section("Release formats, then release size",
+                    "Sunburst: label on the inside ring, size of the parent release on the outside.")
+            size = pd.cut(df["total_tracks"], [0, 1, 9, 14, 200],
+                          labels=["1 track", "2–9 tracks", "10–14 tracks", "15+ tracks"])
+            tree = (df.assign(size=size.astype(str))
+                    .groupby(["album_type", "size"]).size()
+                    .rename("entries").reset_index())
+            fig = px.sunburst(tree, path=["album_type", "size"], values="entries",
+                              color="album_type",
+                              color_discrete_map={"Album": VIOLET, "Single": CYAN})
+            fig.update_traces(textinfo="label+percent parent", textfont=dict(size=11),
+                              marker=dict(line=dict(color="#0D0818", width=2)),
+                              hovertemplate="%{label}: %{value:,} entries<extra></extra>")
+            st.plotly_chart(style_fig(fig, 400, showlegend=False), width="stretch")
 
-    left, right = st.columns(2)
-    types = df["album_type"].value_counts().reset_index()
-    fig = px.pie(types, names="album_type", values="count", hole=0.5,
-                 color="album_type", color_discrete_map=COLORS,
-                 title="Single vs album entries")
-    left.plotly_chart(fig, width="stretch")
+    with right:
+        with st.container(border=True):
+            section("Share of the chart by rank band")
+            share = (df.groupby(["rank_group", "album_type"], observed=True).size()
+                     .unstack(fill_value=0))
+            share = share.div(share.sum(axis=1), axis=0).mul(100)
+            fig = go.Figure()
+            for fmt, color in [("Album", VIOLET), ("Single", CYAN)]:
+                if fmt in share.columns:
+                    fig.add_trace(go.Bar(
+                        y=share.index, x=share[fmt], name=fmt, orientation="h",
+                        marker_color=color,
+                        text=[f"{fmt} {v:.0f}%" if v > 12 else "" for v in share[fmt]],
+                        textposition="inside", insidetextanchor="middle",
+                        textfont=dict(size=11, color="#0D0818"),
+                        hovertemplate="%{y} · " + fmt + ": %{x:.1f}%<extra></extra>"))
+            fig.update_layout(barmode="stack", showlegend=False)
+            fig.update_xaxes(title="% of entries", range=[0, 100])
+            st.plotly_chart(style_fig(fig, 200, showlegend=False), width="stretch")
 
-    fig = percent_bar(df, "rank_group", "album_type", ["Top 10", "11-50"],
-                      "Release format by rank group", "Rank group")
-    right.plotly_chart(fig, width="stretch")
+        with st.container(border=True):
+            section("Which release size reaches which ranks",
+                    "Heat: entries per release size in each rank band.")
+            band = pd.cut(df["position"], [0, 10, 20, 30, 40, 50],
+                          labels=["1–10", "11–20", "21–30", "31–40", "41–50"])
+            grid = (df.assign(size=size.astype(str), band=band)
+                    .groupby(["size", "band"], observed=True).size().unstack(fill_value=0))
+            grid = grid.reindex(["1 track", "2–9 tracks", "10–14 tracks", "15+ tracks"])
+            fig = go.Figure(go.Heatmap(
+                z=grid.values, x=[str(c) for c in grid.columns], y=grid.index,
+                colorscale=[[0, "#150E28"], [0.35, "#3B2A6B"], [1, CYAN]],
+                showscale=False, xgap=3, ygap=3,
+                hovertemplate="%{y} · rank %{x}: %{z:,} entries<extra></extra>"))
+            fig.update_xaxes(title="Rank band", tickfont=dict(size=10))
+            fig.update_yaxes(tickfont=dict(size=10))
+            st.plotly_chart(style_fig(fig, 250, showlegend=False), width="stretch")
 
-    # album size (total_tracks) vs playlist inclusion
-    sizes = pd.cut(df["total_tracks"], bins=[0, 1, 5, 12, 20, 200],
-                   labels=["1 (single)", "2-5 (EP)", "6-12", "13-20", "21+"])
-    size_counts = sizes.value_counts().sort_index().reset_index()
-    size_counts.columns = ["release_size", "entries"]
-    fig = px.bar(size_counts, x="release_size", y="entries",
-                 color_discrete_sequence=[COLORS["Single"]],
-                 labels={"release_size": "Tracks on the release",
-                         "entries": "Chart entries"},
-                 title="Album size (total tracks) vs playlist inclusion")
-    st.plotly_chart(fig, width="stretch")
-
-
-# ---------------------------------------------------------------------------
-# Module 5: Track duration insights
-# ---------------------------------------------------------------------------
+# ============================================================ 5 duration
 with tab5:
-    st.subheader("Track duration insights")
+    left, right = st.columns([1, 1], gap="medium")
+    with left:
+        with st.container(border=True):
+            section("How long a chart hit runs",
+                    "Violin per rank band; the white line marks the median.")
+            fig = go.Figure()
+            for band_name, color in [("Top 10", PINK), ("11-50", CYAN)]:
+                part = df[df["rank_group"] == band_name]["duration_min"]
+                if len(part):
+                    fig.add_trace(go.Violin(y=part, name=band_name, line_color=color,
+                                            fillcolor=rgba(color, 0.22),
+                                            box_visible=True, meanline_visible=True,
+                                            points=False))
+            fig.update_yaxes(title="Duration (minutes)", range=[0, 6.5])
+            st.plotly_chart(style_fig(fig, 380), width="stretch")
 
-    left, right = st.columns(2)
-    fig = px.histogram(df, x="duration_min", nbins=40,
-                       color_discrete_sequence=[COLORS["Clean"]],
-                       labels={"duration_min": "Duration (minutes)"},
-                       title="Duration distribution of chart entries")
-    fig.update_layout(yaxis_title="Chart entries")
-    left.plotly_chart(fig, width="stretch")
+    with right:
+        with st.container(border=True):
+            section("Duration against popularity",
+                    "One dot per entry; colour marks explicit content.")
+            sample = df.dropna(subset=["popularity"]).sample(min(len(df), 5000), random_state=5)
+            fig = px.scatter(sample, x="duration_min", y="popularity",
+                             color=sample["is_explicit"].map({True: "Explicit", False: "Clean"}),
+                             color_discrete_map={"Explicit": PINK, "Clean": CYAN},
+                             opacity=0.45)
+            fig.update_traces(marker=dict(size=5, line=dict(width=0)))
+            fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
+            fig.update_yaxes(title="Popularity score")
+            fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
+                                          title_text="",
+                                          bgcolor="rgba(13,8,24,.55)",
+                                          bordercolor="rgba(167,139,250,.25)",
+                                          borderwidth=1))
+            st.plotly_chart(style_fig(fig, 380), width="stretch")
 
-    bucket = (df["duration_bucket"].value_counts()
-              .reindex(DURATION_LABELS).reset_index())
-    bucket.columns = ["bucket", "entries"]
-    fig = px.bar(bucket, x="bucket", y="entries",
-                 color_discrete_sequence=[COLORS["Clean"]],
-                 labels={"bucket": "", "entries": "Chart entries"},
-                 title="Short-form vs long-form tracks")
-    right.plotly_chart(fig, width="stretch")
+    with st.container(border=True):
+        section("Short-form vs long-form",
+                "Share of entries in each duration bucket, split by rank band.")
+        buckets = pd.cut(df["duration_min"], [0, 2.5, 3, 3.5, 4, 10],
+                         labels=["<2:30", "2:30–3:00", "3:00–3:30", "3:30–4:00", "4:00+"])
+        counts = (df.assign(bucket=buckets)
+                  .groupby(["bucket", "rank_group"], observed=True).size()
+                  .unstack(fill_value=0))
+        counts = counts.div(counts.sum(axis=0), axis=1).mul(100)
+        fig = go.Figure()
+        for band_name, color in [("Top 10", PINK), ("11-50", VIOLET)]:
+            if band_name in counts.columns:
+                fig.add_trace(go.Bar(x=counts.index.astype(str), y=counts[band_name],
+                                     name=band_name, marker_color=color,
+                                     hovertemplate="%{x} · " + band_name + ": %{y:.1f}%<extra></extra>"))
+        fig.update_layout(barmode="group")
+        fig.update_yaxes(title="% of entries")
+        st.plotly_chart(style_fig(fig, 260), width="stretch")
 
-    # duration vs popularity: popularity score by duration bucket
-    fig = px.box(df.dropna(subset=["popularity"]), x="duration_bucket",
-                 y="popularity", color="track_type",
-                 color_discrete_map=COLORS,
-                 category_orders={"duration_bucket": DURATION_LABELS},
-                 labels={"duration_bucket": "", "popularity": "Popularity score",
-                         "track_type": ""},
-                 title="Popularity score by duration bucket")
-    st.plotly_chart(fig, width="stretch")
-
-
-st.caption("Data: Atlantic Recording Corporation, UK Top 50 playlist, daily "
-           "snapshots 18 May 2024 to 27 Nov 2025. Cleaning steps in data_prep.py.")
+st.markdown(
+    "<p style='text-align:center;color:#5F5A78;font-size:.72rem;margin-top:26px'>"
+    "Atlantic Recording Corporation · UK Top 50 playlist · built with Streamlit and Plotly"
+    "</p>", unsafe_allow_html=True)

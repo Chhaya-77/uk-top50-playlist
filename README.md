@@ -13,7 +13,7 @@ British.
 | --- | --- |
 | `reports/UK Top 50 Playlist - Research Paper.docx` | Research paper: validation, six analytical sections, five figures, UK–US context, recommendations |
 | `reports/UK Top 50 Playlist - Executive Summary.docx` | One-page summary for government stakeholders |
-| `app/streamlit_app.py` | Streamlit dashboard (dark theme), the five core modules and four filters |
+| `app/streamlit_app.py` | Streamlit dashboard — midnight purple/indigo theme, ring KPI cards, five modules built from different chart families |
 | `reports/figures/` | The paper's figures as PNG |
 
 ## Contents
@@ -85,6 +85,20 @@ streamlit run app/streamlit_app.py
 The dashboard opens at http://localhost:8501 and reads
 `data/Atlantic_United_Kingdom.csv` directly; the origin panel appears when
 `data/artist_countries.csv` is present.
+
+## Dashboard design
+
+Midnight-amethyst theme: deep purple gradient background, glass cards, a left
+control rail and six ring KPI cards. Each module uses a different chart family so
+no two tabs read the same way:
+
+| Module | Charts |
+| --- | --- |
+| Artist Dominance | lollipop, treemap, gradient area, donut + diverging bars (origin) |
+| Collaboration Network | donut, circular collaboration map, adjacency heatmap |
+| Explicit vs Clean | gradient area, dot strip plot, gradient bars |
+| Album Type | sunburst, inline-labelled 100% bars, heatmap |
+| Track Duration | violin, scatter, grouped bars |
 
 Version control: this directory is a git repository (`git log` shows the
 analysis, dashboard, figures and document commits).
