@@ -175,9 +175,64 @@ def rank_groups(df: pd.DataFrame) -> dict:
     return out
 
 
+def load_clean() -> pd.DataFrame:
+    """Read the standardised entries back, restoring the artist list column."""
+    df = pd.read_csv(ROOT / "data" / "clean_entries.csv", parse_dates=["date"])
+    df["artist_credit"] = df["artist_credit"].str.split(" \\| ")
+    return df
+
+
+def album_size_profile(df: pd.DataFrame) -> dict:
+    size = pd.cut(df["total_tracks"], [0, 1, 9, 14, 200],
+                  labels=["1 track (single)", "2-9 tracks", "10-14 tracks", "15+ tracks"])
+    g = df.groupby(size, observed=True).agg(
+        entries=("song", "size"),
+        share_pct=("song", lambda s: len(s) / len(df) * 100),
+        avg_position=("position", "mean"),
+        avg_popularity=("popularity", "mean"),
+        explicit_share_pct=("is_explicit", lambda s: s.mean() * 100),
+    ).round(2)
+    return g.reset_index().rename(columns={"total_tracks": "album_size"}).to_dict("records")
+
+
+def duration_vs_popularity(df: pd.DataFrame) -> dict:
+    pop = pd.cut(df["popularity"], [0, 80, 85, 90, 95, 100],
+                 labels=["<80", "80-84", "85-89", "90-94", "95-100"])
+    g = df.groupby(pop, observed=True)["duration_min"].agg(["mean", "median", "size"]).round(2)
+    return g.reset_index().rename(columns={"popularity": "popularity_bucket"}).to_dict("records")
+
+
+def collaboration_network(df: pd.DataFrame) -> dict:
+    import collections
+    import itertools
+    edges: collections.Counter = collections.Counter()
+    for acts in df["artist_credit"]:
+        if isinstance(acts, list) and len(acts) > 1:
+            # network is built on pairs, so a 3-act track contributes 3 edges
+            for pair in itertools.combinations(sorted(set(acts)), 2):
+                edges[pair] += 1
+    degree: collections.Counter = collections.Counter()
+    for (u, v), w in edges.items():
+        degree[u] += w
+        degree[v] += w
+    top_pairs = [
+        {"artist_a": u, "artist_b": v, "track_days": w}
+        for (u, v), w in edges.most_common(12)
+    ]
+    return {
+        "acts_with_a_collaboration": len(degree),
+        "distinct_pairs": len(edges),
+        "avg_collaboration_degree": round(sum(degree.values()) / max(len(degree), 1), 2),
+        "most_connected_acts": degree.most_common(10),
+        "top_pairs": top_pairs,
+    }
+
+
 def main() -> None:
     df, log = load_and_validate()
-    df.to_csv(ROOT / "data" / "clean_entries.csv", index=False)
+    export = df.copy()
+    export["artist_credit"] = export["artist_credit"].map(lambda a: " | ".join(a))
+    export.to_csv(ROOT / "data" / "clean_entries.csv", index=False)
 
     ex = explode_artists(df)
     artist_level = (
@@ -207,6 +262,9 @@ def main() -> None:
         "kpis": compute_kpis(df),
         "rank_groups": rank_groups(df),
         "top_artists": artist_level.head(15).to_dict("records"),
+        "album_size_profile": album_size_profile(df),
+        "duration_vs_popularity": duration_vs_popularity(df),
+        "collaboration_network": collaboration_network(df),
         "duration_buckets": (
             pd.cut(df["duration_min"], [0, 2.5, 3, 3.5, 4, 10],
                    labels=["<2:30", "2:30-3:00", "3:00-3:30", "3:30-4:00", "4:00+"])

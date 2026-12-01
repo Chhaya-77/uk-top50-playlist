@@ -234,6 +234,181 @@
       "appearance_share_pct": 1.255
     }
   ],
+  "album_size_profile": [
+    {
+      "album_size": "1 track (single)",
+      "entries": 9328,
+      "share_pct": 33.61,
+      "avg_position": 21.51,
+      "avg_popularity": 87.95,
+      "explicit_share_pct": 37.37
+    },
+    {
+      "album_size": "2-9 tracks",
+      "entries": 2107,
+      "share_pct": 7.59,
+      "avg_position": 25.4,
+      "avg_popularity": 85.48,
+      "explicit_share_pct": 38.3
+    },
+    {
+      "album_size": "10-14 tracks",
+      "entries": 8764,
+      "share_pct": 31.58,
+      "avg_position": 27.79,
+      "avg_popularity": 87.9,
+      "explicit_share_pct": 19.74
+    },
+    {
+      "album_size": "15+ tracks",
+      "entries": 7551,
+      "share_pct": 27.21,
+      "avg_position": 27.8,
+      "avg_popularity": 84.42,
+      "explicit_share_pct": 37.97
+    }
+  ],
+  "duration_vs_popularity": [
+    {
+      "popularity_bucket": "<80",
+      "mean": 3.32,
+      "median": 3.19,
+      "size": 4317
+    },
+    {
+      "popularity_bucket": "80-84",
+      "mean": 3.39,
+      "median": 3.4,
+      "size": 4781
+    },
+    {
+      "popularity_bucket": "85-89",
+      "mean": 3.32,
+      "median": 3.12,
+      "size": 7961
+    },
+    {
+      "popularity_bucket": "90-94",
+      "mean": 3.23,
+      "median": 3.09,
+      "size": 7751
+    },
+    {
+      "popularity_bucket": "95-100",
+      "mean": 3.14,
+      "median": 2.97,
+      "size": 2804
+    }
+  ],
+  "collaboration_network": {
+    "acts_with_a_collaboration": 158,
+    "distinct_pairs": 141,
+    "avg_collaboration_degree": 106.39,
+    "most_connected_acts": [
+      [
+        "D-Block Europe",
+        703
+      ],
+      [
+        "RAYE",
+        702
+      ],
+      [
+        "cass\u00f6",
+        696
+      ],
+      [
+        "Chase & Status",
+        681
+      ],
+      [
+        "Central Cee",
+        530
+      ],
+      [
+        "Ella Henderson",
+        465
+      ],
+      [
+        "The Weeknd",
+        415
+      ],
+      [
+        "Bou",
+        404
+      ],
+      [
+        "Dave",
+        397
+      ],
+      [
+        "Flowdan",
+        392
+      ]
+    ],
+    "top_pairs": [
+      {
+        "artist_a": "Central Cee",
+        "artist_b": "Dave",
+        "track_days": 391
+      },
+      {
+        "artist_a": "D-Block Europe",
+        "artist_b": "RAYE",
+        "track_days": 348
+      },
+      {
+        "artist_a": "D-Block Europe",
+        "artist_b": "cass\u00f6",
+        "track_days": 348
+      },
+      {
+        "artist_a": "RAYE",
+        "artist_b": "cass\u00f6",
+        "track_days": 348
+      },
+      {
+        "artist_a": "Madonna",
+        "artist_b": "The Weeknd",
+        "track_days": 208
+      },
+      {
+        "artist_a": "Bou",
+        "artist_b": "Chase & Status",
+        "track_days": 196
+      },
+      {
+        "artist_a": "Bou",
+        "artist_b": "Flowdan",
+        "track_days": 196
+      },
+      {
+        "artist_a": "Chase & Status",
+        "artist_b": "Flowdan",
+        "track_days": 196
+      },
+      {
+        "artist_a": "Becky Hill",
+        "artist_b": "Chase & Status",
+        "track_days": 157
+      },
+      {
+        "artist_a": "BL3SS",
+        "artist_b": "CamrinWatsin",
+        "track_days": 148
+      },
+      {
+        "artist_a": "BL3SS",
+        "artist_b": "bbyclose",
+        "track_days": 148
+      },
+      {
+        "artist_a": "CamrinWatsin",
+        "artist_b": "bbyclose",
+        "track_days": 148
+      }
+    ]
+  },
   "duration_buckets": {
     "2:30-3:00": 25.14,
     "3:30-4:00": 22.18,
