@@ -2,9 +2,19 @@
 
 Analysis of 555 daily snapshots of the United Kingdom Top 50 playlist
 (18 May 2024 – 27 November 2025) for Atlantic Recording Corporation,
-focused on market structure rather than popularity trends: artist
-dominance, collaboration dynamics, explicit content, release format
-(single vs album) and track duration.
+focused on market structure rather than popularity trends: who holds the
+chart, how collaborations work, how explicit content is distributed, which
+release formats win, how long tracks run, and how much of the chart is
+British.
+
+## Deliverables
+
+| File | What it is |
+| --- | --- |
+| `reports/UK Top 50 Playlist - Research Paper.docx` | Research paper: validation, six analytical sections, five figures, UK–US context, recommendations |
+| `reports/UK Top 50 Playlist - Executive Summary.docx` | One-page summary for government stakeholders |
+| `app/streamlit_app.py` | Streamlit dashboard (dark theme), the five core modules and four filters |
+| `reports/figures/` | The paper's figures as PNG |
 
 ## Contents
 
@@ -12,17 +22,18 @@ dominance, collaboration dynamics, explicit content, release format
 | --- | --- |
 | `data/Atlantic_United_Kingdom.csv` | Raw daily playlist snapshots (27,800 rows) |
 | `data/clean_entries.csv` | Validated, standardised chart entries (27,750 rows) |
-| `data/artist_level.csv` | One row per act: appearances, tenure, best position, explicit/collab/single share |
-| `src/analysis.py` | Validation, artist standardisation and the six KPI computations |
-| `app/` | Streamlit dashboard (dark theme: dominance, collaboration, explicitness, album type, duration) |
-| `reports/metrics.json` | Canonical numbers used by the paper, dashboard and executive summary |
-| `reports/` | Research paper and executive summary |
+| `data/artist_level.csv` | One row per credited act: appearances, tenure, best rank, explicit/collab/single share |
+| `data/artist_countries.csv` | Artist → country of origin mapping (researched; the feed has no country field) |
+| `src/data_prep.py` | Cleaning + the six KPI calculations, shared by the app and the reports |
+| `src/analysis.py` | Reporting pipeline → `reports/metrics.json` |
+| `src/domestic.py` | UK-domestic vs international split → `reports/domestic.json` |
+| `src/figures.py` | Renders the paper's figures |
 
 ## Dataset
 
 | Column | Description |
 | --- | --- |
-| date | Snapshot date (dd-mm-yyyy) |
+| date | Snapshot date (`dd-mm-yyyy`) |
 | position | Playlist rank, 1–50 |
 | song | Track title |
 | artist | Credited artists, collaborations delimited by `&` |
@@ -33,23 +44,47 @@ dominance, collaboration dynamics, explicit content, release format
 | is_explicit | Explicit content flag |
 | album_cover_url | Artwork URL |
 
-## KPIs (exactly the six in the brief)
+## The six KPIs (exactly those in the brief)
 
-| KPI | Definition used here | Result |
+| KPI | Definition | Full period |
 | --- | --- | --- |
-| Artist Concentration Index | Herfindahl–Hirschman index over artist appearance shares, 0–10000 | 116.3 |
-| Unique Artist Count | Distinct acts appearing in the period | 357 |
-| Collaboration Ratio | Share of entries credited to 2+ acts | 17.75% |
-| Explicit Content Share | Share of entries flagged explicit | 32.04% |
-| Single vs Album Ratio | Share of entries released as singles vs albums | 39.75 : 60.25 |
-| Content Variety Index | Distinct songs ÷ playlist slots | 0.029 |
+| Artist Concentration Index | Top five artists' share of the 34,416 credited appearances (Herfindahl on the same shares: 116.3) | 15.31% |
+| Unique Artist Count | Distinct acts after splitting collaborations | 357 |
+| Collaboration Ratio | Share of entries crediting 2+ acts (1.24 acts per track) | 17.75% |
+| Explicit Content Share | Share of entries flagged explicit (40.4% in the Top 10) | 32.04% |
+| Single vs Album Ratio | Single entries ÷ album + compilation entries | 0.66 : 1 |
+| Content Variety Index | Distinct songs ÷ playlist entries (803 songs over 27,750 slots) | 0.029 |
+
+No other KPI is computed. The origin split, rank bands, duration buckets and
+network statistics are supporting breakdowns inside those six areas.
+
+## Data cleaning decisions
+
+- **Duplicate snapshot** — 1 March 2025 holds two full Top 50 captures (100 rows).
+  They share 49 of 50 songs; the first capture is kept, giving 27,750 rows and
+  exactly 50 entries on each of the 555 dates.
+- **Artist names** — Unicode/whitespace tidy, `Charli XCX → Charli xcx`,
+  `The Lightning Seeds → Lightning Seeds`, duplicate names counted once.
+- **Collaborations** — split on `&` as the brief asks, but `Chase & Status`,
+  `Earth, Wind & Fire` and `Richy Mitch & The Coal Miners` are band names, so
+  they are kept whole instead of being split into invented collaborators.
+- **Album type** — 78 `compilation` rows count as albums (flag kept as
+  `is_compilation`).
+- **Popularity** — 136 rows with score 0 are treated as missing.
 
 ## Running it
 
 ```bash
 python -m pip install -r requirements.txt
-python src/analysis.py          # rebuilds data/clean_entries.csv, data/artist_level.csv, reports/metrics.json
+python src/analysis.py        # rebuild clean entries, artist table, metrics.json
+python src/domestic.py        # rebuild the origin split
+python src/figures.py         # rebuild the paper's figures
 streamlit run app/streamlit_app.py
 ```
 
-The dashboard opens at http://localhost:8501.
+The dashboard opens at http://localhost:8501 and reads
+`data/Atlantic_United_Kingdom.csv` directly; the origin panel appears when
+`data/artist_countries.csv` is present.
+
+Version control: this directory is a git repository (`git log` shows the
+analysis, dashboard, figures and document commits).

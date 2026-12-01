@@ -1,237 +1,214 @@
 {
   "validation": {
     "raw_rows": 27800,
-    "bad_dates": 0,
-    "duplicate_snapshot_rows": 50,
-    "outside_top50_rows": 0,
-    "compilation_rows_folded": 0,
-    "artist_strings_standardised": 190,
     "clean_rows": 27750,
-    "dates": 555,
-    "date_min": "2024-05-18",
-    "date_max": "2025-11-27",
-    "missing_values": 0,
-    "songs": 803
+    "days": 555,
+    "first_day": "2024-05-18",
+    "last_day": "2025-11-27",
+    "days_with_50_entries": 555,
+    "compilation_rows": 78,
+    "missing_popularity": 136
   },
   "kpis": {
-    "total_entries": 27750,
-    "snapshots": 555,
-    "unique_songs": 803,
-    "unique_artists": 357,
-    "artist_concentration_index_hhi": 116.3,
-    "top5_artist_share_pct": 15.31,
-    "top10_artist_share_pct": 22.81,
-    "diversity_score_unique_artists_per_slot": 0.97,
-    "avg_unique_artists_per_day": 48.5,
-    "collaboration_ratio_pct": 17.75,
-    "avg_collaborators_per_track": 1.24,
-    "explicit_share_pct": 32.04,
-    "single_share_pct": 39.75,
-    "album_share_pct": 60.25,
-    "single_vs_album_ratio": 0.66,
-    "content_variety_index": 0.029,
-    "avg_daily_unique_songs": 50.0
+    "Artist Concentration Index": 0.1531,
+    "Unique Artist Count": 357,
+    "Collaboration Ratio": 0.1775,
+    "Explicit Content Share": 0.3204,
+    "Single vs Album Ratio": 0.6597,
+    "Content Variety Index": 0.0289
   },
-  "rank_groups": {
+  "kpi_notes": {
+    "Artist Concentration Index": "top-5 artists' share of artist appearances; Herfindahl on the same shares = 116.3",
+    "Content Variety Index": "distinct songs / chart entries"
+  },
+  "avg_unique_artists_per_day": 48.5,
+  "avg_artists_per_track": 1.24,
+  "avg_chart_tenure_snapshots": 34.6,
+  "rank_group_profile": {
+    "11-50": {
+      "entries": 22200,
+      "explicit_share_pct": 29.95,
+      "collaboration_share_pct": 17.58,
+      "single_share_pct": 36.18,
+      "avg_duration_min": 3.31,
+      "avg_popularity": 86.2,
+      "avg_album_size": 10.7
+    },
     "Top 10": {
       "entries": 5550,
       "explicit_share_pct": 40.38,
-      "collab_share_pct": 18.45,
+      "collaboration_share_pct": 18.45,
       "single_share_pct": 54.04,
       "avg_duration_min": 3.23,
-      "avg_popularity": 90.7,
+      "avg_popularity": 91.3,
       "avg_album_size": 7.4
-    },
-    "Top 11-50": {
-      "entries": 22200,
-      "explicit_share_pct": 29.95,
-      "collab_share_pct": 17.58,
-      "single_share_pct": 36.18,
-      "avg_duration_min": 3.31,
-      "avg_popularity": 85.8,
-      "avg_album_size": 10.7
     }
   },
-  "top_artists": [
+  "explicit_by_position_band": [
     {
-      "artist_name": "Taylor Swift",
-      "appearances": 2091,
-      "unique_songs": 86,
-      "best_position": 1,
-      "days_on_chart": 499,
-      "avg_popularity": 87.441,
-      "explicit_share": 0.184,
-      "collab_share": 0.0,
-      "single_share": 0.004,
-      "appearance_share_pct": 6.076
+      "position_band": "1-10",
+      "entries": 5550,
+      "explicit_share_pct": 40.38,
+      "collaboration_share_pct": 18.45
     },
     {
-      "artist_name": "Sabrina Carpenter",
-      "appearances": 964,
-      "unique_songs": 14,
-      "best_position": 1,
-      "days_on_chart": 311,
-      "avg_popularity": 90.489,
-      "explicit_share": 0.749,
-      "collab_share": 0.0,
-      "single_share": 0.286,
-      "appearance_share_pct": 2.801
+      "position_band": "11-20",
+      "entries": 5550,
+      "explicit_share_pct": 33.33,
+      "collaboration_share_pct": 20.74
     },
     {
-      "artist_name": "Billie Eilish",
-      "appearances": 887,
-      "unique_songs": 13,
-      "best_position": 1,
-      "days_on_chart": 409,
-      "avg_popularity": 92.632,
-      "explicit_share": 0.0,
-      "collab_share": 0.078,
-      "single_share": 0.324,
-      "appearance_share_pct": 2.577
+      "position_band": "21-30",
+      "entries": 5550,
+      "explicit_share_pct": 30.94,
+      "collaboration_share_pct": 17.96
     },
     {
-      "artist_name": "Olivia Rodrigo",
-      "appearances": 693,
-      "unique_songs": 18,
-      "best_position": 2,
-      "days_on_chart": 290,
-      "avg_popularity": 89.823,
-      "explicit_share": 0.82,
-      "collab_share": 0.074,
-      "single_share": 0.146,
-      "appearance_share_pct": 2.014
+      "position_band": "31-40",
+      "entries": 5550,
+      "explicit_share_pct": 28.43,
+      "collaboration_share_pct": 16.09
     },
     {
-      "artist_name": "Chappell Roan",
-      "appearances": 634,
-      "unique_songs": 5,
-      "best_position": 2,
-      "days_on_chart": 224,
-      "avg_popularity": 89.831,
-      "explicit_share": 0.197,
-      "collab_share": 0.0,
-      "single_share": 0.353,
-      "appearance_share_pct": 1.842
+      "position_band": "41-50",
+      "entries": 5550,
+      "explicit_share_pct": 27.1,
+      "collaboration_share_pct": 15.53
+    }
+  ],
+  "monthly_series": [
+    {
+      "month": "2024-05",
+      "entries": 700,
+      "explicit_share_pct": 29.43,
+      "collaboration_share_pct": 15.86,
+      "unique_artists": 69
     },
     {
-      "artist_name": "Benson Boone",
-      "appearances": 537,
-      "unique_songs": 2,
-      "best_position": 1,
-      "days_on_chart": 307,
-      "avg_popularity": 89.402,
-      "explicit_share": 0.0,
-      "collab_share": 0.0,
-      "single_share": 0.149,
-      "appearance_share_pct": 1.56
+      "month": "2024-06",
+      "entries": 1500,
+      "explicit_share_pct": 26.33,
+      "collaboration_share_pct": 24.6,
+      "unique_artists": 84
     },
     {
-      "artist_name": "Central Cee",
-      "appearances": 532,
-      "unique_songs": 12,
-      "best_position": 1,
-      "days_on_chart": 373,
-      "avg_popularity": 88.286,
-      "explicit_share": 1.0,
-      "collab_share": 0.981,
-      "single_share": 1.0,
-      "appearance_share_pct": 1.546
+      "month": "2024-07",
+      "entries": 1550,
+      "explicit_share_pct": 30.65,
+      "collaboration_share_pct": 31.23,
+      "unique_artists": 84
     },
     {
-      "artist_name": "Drake",
-      "appearances": 516,
-      "unique_songs": 37,
-      "best_position": 1,
-      "days_on_chart": 238,
-      "avg_popularity": 81.851,
-      "explicit_share": 0.81,
-      "collab_share": 0.124,
-      "single_share": 0.186,
-      "appearance_share_pct": 1.499
+      "month": "2024-08",
+      "entries": 1550,
+      "explicit_share_pct": 31.1,
+      "collaboration_share_pct": 30.58,
+      "unique_artists": 82
     },
     {
-      "artist_name": "The Killers",
-      "appearances": 511,
-      "unique_songs": 1,
-      "best_position": 8,
-      "days_on_chart": 511,
-      "avg_popularity": 87.184,
-      "explicit_share": 0.0,
-      "collab_share": 0.0,
-      "single_share": 0.0,
-      "appearance_share_pct": 1.485
+      "month": "2024-09",
+      "entries": 1500,
+      "explicit_share_pct": 34.13,
+      "collaboration_share_pct": 27.07,
+      "unique_artists": 86
     },
     {
-      "artist_name": "Dua Lipa",
-      "appearances": 484,
-      "unique_songs": 6,
-      "best_position": 2,
-      "days_on_chart": 328,
-      "avg_popularity": 91.907,
-      "explicit_share": 0.004,
-      "collab_share": 0.0,
-      "single_share": 0.967,
-      "appearance_share_pct": 1.406
+      "month": "2024-10",
+      "entries": 1550,
+      "explicit_share_pct": 40.13,
+      "collaboration_share_pct": 19.48,
+      "unique_artists": 81
     },
     {
-      "artist_name": "Chase & Status",
-      "appearances": 482,
-      "unique_songs": 5,
-      "best_position": 1,
-      "days_on_chart": 311,
-      "avg_popularity": 78.305,
-      "explicit_share": 0.539,
-      "collab_share": 0.975,
-      "single_share": 0.975,
-      "appearance_share_pct": 1.401
+      "month": "2024-11",
+      "entries": 1500,
+      "explicit_share_pct": 28.27,
+      "collaboration_share_pct": 16.4,
+      "unique_artists": 105
     },
     {
-      "artist_name": "Noah Kahan",
-      "appearances": 458,
-      "unique_songs": 6,
-      "best_position": 1,
-      "days_on_chart": 412,
-      "avg_popularity": 90.035,
-      "explicit_share": 0.107,
-      "collab_share": 0.1,
-      "single_share": 0.1,
-      "appearance_share_pct": 1.331
+      "month": "2024-12",
+      "entries": 1550,
+      "explicit_share_pct": 14.97,
+      "collaboration_share_pct": 10.06,
+      "unique_artists": 110
     },
     {
-      "artist_name": "RAYE",
-      "appearances": 442,
-      "unique_songs": 3,
-      "best_position": 3,
-      "days_on_chart": 407,
-      "avg_popularity": 89.586,
-      "explicit_share": 1.0,
-      "collab_share": 0.801,
-      "single_share": 0.801,
-      "appearance_share_pct": 1.284
+      "month": "2025-01",
+      "entries": 1550,
+      "explicit_share_pct": 36.77,
+      "collaboration_share_pct": 21.81,
+      "unique_artists": 98
     },
     {
-      "artist_name": "Teddy Swims",
-      "appearances": 433,
-      "unique_songs": 3,
-      "best_position": 3,
-      "days_on_chart": 326,
-      "avg_popularity": 89.6,
-      "explicit_share": 0.0,
-      "collab_share": 0.0,
-      "single_share": 0.035,
-      "appearance_share_pct": 1.258
+      "month": "2025-02",
+      "entries": 1400,
+      "explicit_share_pct": 43.57,
+      "collaboration_share_pct": 18.57,
+      "unique_artists": 76
     },
     {
-      "artist_name": "Arctic Monkeys",
-      "appearances": 432,
-      "unique_songs": 8,
-      "best_position": 15,
-      "days_on_chart": 195,
-      "avg_popularity": 89.241,
-      "explicit_share": 0.0,
-      "collab_share": 0.0,
-      "single_share": 0.0,
-      "appearance_share_pct": 1.255
+      "month": "2025-03",
+      "entries": 1450,
+      "explicit_share_pct": 41.72,
+      "collaboration_share_pct": 12.76,
+      "unique_artists": 70
+    },
+    {
+      "month": "2025-04",
+      "entries": 1500,
+      "explicit_share_pct": 35.73,
+      "collaboration_share_pct": 10.27,
+      "unique_artists": 66
+    },
+    {
+      "month": "2025-05",
+      "entries": 1550,
+      "explicit_share_pct": 35.16,
+      "collaboration_share_pct": 11.35,
+      "unique_artists": 70
+    },
+    {
+      "month": "2025-06",
+      "entries": 1500,
+      "explicit_share_pct": 31.33,
+      "collaboration_share_pct": 13.8,
+      "unique_artists": 73
+    },
+    {
+      "month": "2025-07",
+      "entries": 1500,
+      "explicit_share_pct": 31.27,
+      "collaboration_share_pct": 13.33,
+      "unique_artists": 75
+    },
+    {
+      "month": "2025-08",
+      "entries": 1500,
+      "explicit_share_pct": 29.53,
+      "collaboration_share_pct": 16.0,
+      "unique_artists": 69
+    },
+    {
+      "month": "2025-09",
+      "entries": 1500,
+      "explicit_share_pct": 27.33,
+      "collaboration_share_pct": 12.53,
+      "unique_artists": 62
+    },
+    {
+      "month": "2025-10",
+      "entries": 1550,
+      "explicit_share_pct": 29.87,
+      "collaboration_share_pct": 16.32,
+      "unique_artists": 63
+    },
+    {
+      "month": "2025-11",
+      "entries": 1350,
+      "explicit_share_pct": 31.19,
+      "collaboration_share_pct": 13.19,
+      "unique_artists": 88
     }
   ],
   "album_size_profile": [
@@ -240,7 +217,7 @@
       "entries": 9328,
       "share_pct": 33.61,
       "avg_position": 21.51,
-      "avg_popularity": 87.95,
+      "avg_popularity": 88.11,
       "explicit_share_pct": 37.37
     },
     {
@@ -248,7 +225,7 @@
       "entries": 2107,
       "share_pct": 7.59,
       "avg_position": 25.4,
-      "avg_popularity": 85.48,
+      "avg_popularity": 85.77,
       "explicit_share_pct": 38.3
     },
     {
@@ -256,7 +233,7 @@
       "entries": 8764,
       "share_pct": 31.58,
       "avg_position": 27.79,
-      "avg_popularity": 87.9,
+      "avg_popularity": 87.93,
       "explicit_share_pct": 19.74
     },
     {
@@ -264,7 +241,7 @@
       "entries": 7551,
       "share_pct": 27.21,
       "avg_position": 27.8,
-      "avg_popularity": 84.42,
+      "avg_popularity": 85.65,
       "explicit_share_pct": 37.97
     }
   ],
@@ -300,120 +277,292 @@
       "size": 2804
     }
   ],
+  "duration_buckets": {
+    "<2:30": 14.52,
+    "2:30-3:00": 25.14,
+    "3:00-3:30": 21.79,
+    "3:30-4:00": 22.18,
+    "4:00+": 16.38
+  },
   "collaboration_network": {
     "acts_with_a_collaboration": 158,
-    "distinct_pairs": 141,
-    "avg_collaboration_degree": 106.39,
+    "distinct_collaborating_pairs": 141,
+    "avg_weighted_degree": 106.4,
     "most_connected_acts": [
-      [
-        "D-Block Europe",
-        703
-      ],
-      [
-        "RAYE",
-        702
-      ],
-      [
-        "cass\u00f6",
-        696
-      ],
-      [
-        "Chase & Status",
-        681
-      ],
-      [
-        "Central Cee",
-        530
-      ],
-      [
-        "Ella Henderson",
-        465
-      ],
-      [
-        "The Weeknd",
-        415
-      ],
-      [
-        "Bou",
-        404
-      ],
-      [
-        "Dave",
-        397
-      ],
-      [
-        "Flowdan",
-        392
-      ]
+      {
+        "artist": "D-Block Europe",
+        "chart_days": 703
+      },
+      {
+        "artist": "RAYE",
+        "chart_days": 702
+      },
+      {
+        "artist": "cass\u00f6",
+        "chart_days": 696
+      },
+      {
+        "artist": "Chase & Status",
+        "chart_days": 681
+      },
+      {
+        "artist": "Central Cee",
+        "chart_days": 530
+      },
+      {
+        "artist": "Ella Henderson",
+        "chart_days": 465
+      },
+      {
+        "artist": "The Weeknd",
+        "chart_days": 415
+      },
+      {
+        "artist": "Bou",
+        "chart_days": 404
+      },
+      {
+        "artist": "Dave",
+        "chart_days": 397
+      },
+      {
+        "artist": "Flowdan",
+        "chart_days": 392
+      }
     ],
     "top_pairs": [
       {
         "artist_a": "Central Cee",
         "artist_b": "Dave",
-        "track_days": 391
+        "chart_days": 391
       },
       {
         "artist_a": "D-Block Europe",
         "artist_b": "RAYE",
-        "track_days": 348
+        "chart_days": 348
       },
       {
         "artist_a": "D-Block Europe",
         "artist_b": "cass\u00f6",
-        "track_days": 348
+        "chart_days": 348
       },
       {
         "artist_a": "RAYE",
         "artist_b": "cass\u00f6",
-        "track_days": 348
+        "chart_days": 348
       },
       {
         "artist_a": "Madonna",
         "artist_b": "The Weeknd",
-        "track_days": 208
+        "chart_days": 208
       },
       {
         "artist_a": "Bou",
         "artist_b": "Chase & Status",
-        "track_days": 196
+        "chart_days": 196
       },
       {
         "artist_a": "Bou",
         "artist_b": "Flowdan",
-        "track_days": 196
+        "chart_days": 196
       },
       {
         "artist_a": "Chase & Status",
         "artist_b": "Flowdan",
-        "track_days": 196
+        "chart_days": 196
       },
       {
         "artist_a": "Becky Hill",
         "artist_b": "Chase & Status",
-        "track_days": 157
+        "chart_days": 157
       },
       {
         "artist_a": "BL3SS",
         "artist_b": "CamrinWatsin",
-        "track_days": 148
-      },
-      {
-        "artist_a": "BL3SS",
-        "artist_b": "bbyclose",
-        "track_days": 148
-      },
-      {
-        "artist_a": "CamrinWatsin",
-        "artist_b": "bbyclose",
-        "track_days": 148
+        "chart_days": 148
       }
     ]
   },
-  "duration_buckets": {
-    "2:30-3:00": 25.14,
-    "3:30-4:00": 22.18,
-    "3:00-3:30": 21.79,
-    "4:00+": 16.38,
-    "<2:30": 14.52
-  }
+  "top_artists": [
+    {
+      "artist_name": "Taylor Swift",
+      "appearances": 2091,
+      "unique_songs": 86,
+      "best_position": 1,
+      "days_on_chart": 499,
+      "avg_popularity": 89.321,
+      "explicit_share": 0.184,
+      "collaboration_share": 0.0,
+      "single_share": 0.004,
+      "appearance_share_pct": 6.076
+    },
+    {
+      "artist_name": "Sabrina Carpenter",
+      "appearances": 964,
+      "unique_songs": 14,
+      "best_position": 1,
+      "days_on_chart": 311,
+      "avg_popularity": 90.489,
+      "explicit_share": 0.749,
+      "collaboration_share": 0.0,
+      "single_share": 0.286,
+      "appearance_share_pct": 2.801
+    },
+    {
+      "artist_name": "Billie Eilish",
+      "appearances": 887,
+      "unique_songs": 13,
+      "best_position": 1,
+      "days_on_chart": 409,
+      "avg_popularity": 92.632,
+      "explicit_share": 0.0,
+      "collaboration_share": 0.078,
+      "single_share": 0.324,
+      "appearance_share_pct": 2.577
+    },
+    {
+      "artist_name": "Olivia Rodrigo",
+      "appearances": 693,
+      "unique_songs": 18,
+      "best_position": 2,
+      "days_on_chart": 290,
+      "avg_popularity": 89.952,
+      "explicit_share": 0.82,
+      "collaboration_share": 0.074,
+      "single_share": 0.146,
+      "appearance_share_pct": 2.014
+    },
+    {
+      "artist_name": "Chappell Roan",
+      "appearances": 634,
+      "unique_songs": 5,
+      "best_position": 2,
+      "days_on_chart": 224,
+      "avg_popularity": 89.831,
+      "explicit_share": 0.197,
+      "collaboration_share": 0.0,
+      "single_share": 0.353,
+      "appearance_share_pct": 1.842
+    },
+    {
+      "artist_name": "Benson Boone",
+      "appearances": 537,
+      "unique_songs": 2,
+      "best_position": 1,
+      "days_on_chart": 307,
+      "avg_popularity": 89.402,
+      "explicit_share": 0.0,
+      "collaboration_share": 0.0,
+      "single_share": 0.149,
+      "appearance_share_pct": 1.56
+    },
+    {
+      "artist_name": "Central Cee",
+      "appearances": 532,
+      "unique_songs": 12,
+      "best_position": 1,
+      "days_on_chart": 373,
+      "avg_popularity": 88.286,
+      "explicit_share": 1.0,
+      "collaboration_share": 0.981,
+      "single_share": 1.0,
+      "appearance_share_pct": 1.546
+    },
+    {
+      "artist_name": "Drake",
+      "appearances": 516,
+      "unique_songs": 37,
+      "best_position": 1,
+      "days_on_chart": 238,
+      "avg_popularity": 86.725,
+      "explicit_share": 0.81,
+      "collaboration_share": 0.124,
+      "single_share": 0.186,
+      "appearance_share_pct": 1.499
+    },
+    {
+      "artist_name": "The Killers",
+      "appearances": 511,
+      "unique_songs": 1,
+      "best_position": 8,
+      "days_on_chart": 511,
+      "avg_popularity": 87.184,
+      "explicit_share": 0.0,
+      "collaboration_share": 0.0,
+      "single_share": 0.0,
+      "appearance_share_pct": 1.485
+    },
+    {
+      "artist_name": "Dua Lipa",
+      "appearances": 484,
+      "unique_songs": 6,
+      "best_position": 2,
+      "days_on_chart": 328,
+      "avg_popularity": 91.907,
+      "explicit_share": 0.004,
+      "collaboration_share": 0.0,
+      "single_share": 0.967,
+      "appearance_share_pct": 1.406
+    },
+    {
+      "artist_name": "Chase & Status",
+      "appearances": 482,
+      "unique_songs": 5,
+      "best_position": 1,
+      "days_on_chart": 311,
+      "avg_popularity": 78.305,
+      "explicit_share": 0.539,
+      "collaboration_share": 0.975,
+      "single_share": 0.975,
+      "appearance_share_pct": 1.401
+    },
+    {
+      "artist_name": "Noah Kahan",
+      "appearances": 458,
+      "unique_songs": 6,
+      "best_position": 1,
+      "days_on_chart": 412,
+      "avg_popularity": 90.035,
+      "explicit_share": 0.107,
+      "collaboration_share": 0.1,
+      "single_share": 0.1,
+      "appearance_share_pct": 1.331
+    },
+    {
+      "artist_name": "RAYE",
+      "appearances": 442,
+      "unique_songs": 3,
+      "best_position": 3,
+      "days_on_chart": 407,
+      "avg_popularity": 89.586,
+      "explicit_share": 1.0,
+      "collaboration_share": 0.801,
+      "single_share": 0.801,
+      "appearance_share_pct": 1.284
+    },
+    {
+      "artist_name": "Teddy Swims",
+      "appearances": 433,
+      "unique_songs": 3,
+      "best_position": 3,
+      "days_on_chart": 326,
+      "avg_popularity": 89.6,
+      "explicit_share": 0.0,
+      "collaboration_share": 0.0,
+      "single_share": 0.035,
+      "appearance_share_pct": 1.258
+    },
+    {
+      "artist_name": "Arctic Monkeys",
+      "appearances": 432,
+      "unique_songs": 8,
+      "best_position": 15,
+      "days_on_chart": 195,
+      "avg_popularity": 89.241,
+      "explicit_share": 0.0,
+      "collaboration_share": 0.0,
+      "single_share": 0.0,
+      "appearance_share_pct": 1.255
+    }
+  ]
 }

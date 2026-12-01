@@ -1,0 +1,59 @@
+{
+  "source": "artist origin mapping supplied by the research pass (363 artists, high/medium confidence); the playlist itself carries no country field",
+  "mapping_artists": 366,
+  "classified_appearances_pct": 100.0,
+  "uk_appearances": 11655,
+  "international_appearances": 22695,
+  "uk_share_pct": 33.87,
+  "international_share_pct": 65.94,
+  "avg_daily_uk_share_pct": 33.21,
+  "daily_uk_share_min_pct": 9.43,
+  "daily_uk_share_max_pct": 57.97,
+  "fully_uk_tracks_share_pct": 26.42,
+  "tracks_featuring_a_uk_act_pct": 30.8,
+  "unclassified_appearances_pct": 0.0,
+  "unclassified_top": {},
+  "top_uk_artists": {
+    "Central Cee": 532,
+    "Dua Lipa": 484,
+    "Chase & Status": 482,
+    "RAYE": 442,
+    "Arctic Monkeys": 432,
+    "D-Block Europe": 409,
+    "Dave": 397,
+    "Charli xcx": 374,
+    "cass\u00f6": 348,
+    "Harry Styles": 333,
+    "Natasha Bedingfield": 319,
+    "Ella Henderson": 278
+  },
+  "top_international_artists": {
+    "Taylor Swift": 2091,
+    "Sabrina Carpenter": 964,
+    "Billie Eilish": 887,
+    "Olivia Rodrigo": 693,
+    "Chappell Roan": 634,
+    "Benson Boone": 537,
+    "Drake": 516,
+    "The Killers": 511,
+    "Noah Kahan": 458,
+    "Teddy Swims": 433,
+    "The Weeknd": 419,
+    "Tate McRae": 405
+  },
+  "countries": {
+    "International": 22695,
+    "UK": 11655,
+    "Unknown": 66
+  },
+  "top_countries": {
+    "United States": 17399,
+    "Canada": 1512,
+    "Australia": 864,
+    "Ireland": 761,
+    "South Korea": 336,
+    "Nigeria": 298,
+    "France": 238,
+    "South Africa": 218
+  }
+}
