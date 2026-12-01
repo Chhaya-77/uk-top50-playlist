@@ -127,7 +127,7 @@ if df.empty:
 # ---------------------------------------------------------------------------
 kpis = compute_kpis(df, credits)
 kpi_help = {
-    "Artist Concentration Index": "Share of artist appearances held by the top 5 artists (Herfindahl 116 on the same shares)",
+    "Artist Concentration Index": "Herfindahl index over artist appearance shares, 0–10,000. Very low here: the top five acts hold only 15.3% of credits.",
     "Unique Artist Count": "Distinct artists; collaborations split on '&', duo names kept whole",
     "Collaboration Ratio": "Share of entries with two or more artists",
     "Explicit Content Share": "Share of entries flagged explicit",

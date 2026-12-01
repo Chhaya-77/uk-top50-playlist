@@ -48,7 +48,7 @@ British.
 
 | KPI | Definition | Full period |
 | --- | --- | --- |
-| Artist Concentration Index | Top five artists' share of the 34,416 credited appearances (Herfindahl on the same shares: 116.3) | 15.31% |
+| Artist Concentration Index | Herfindahl index over artist appearance shares, 0–10,000 (top five acts hold 15.31% of the 34,416 credits) | 116.3 |
 | Unique Artist Count | Distinct acts after splitting collaborations | 357 |
 | Collaboration Ratio | Share of entries crediting 2+ acts (1.24 acts per track) | 17.75% |
 | Explicit Content Share | Share of entries flagged explicit (40.4% in the Top 10) | 32.04% |

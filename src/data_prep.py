@@ -192,10 +192,10 @@ def validation_report(csv_path: str, entries: pd.DataFrame) -> dict:
 def compute_kpis(entries: pd.DataFrame, credits: pd.DataFrame) -> dict:
     """Return the six brief KPIs for whatever slice of data is passed in.
 
-    Artist Concentration Index - share of all artist appearances taken by
-                                 the 5 most frequent artists (the brief's
-                                 "Top 5 artists share"); the Herfindahl index
-                                 over the same shares is reported alongside it
+    Artist Concentration Index - Herfindahl index over artist appearance shares
+                                 (0-10,000, higher = more concentrated); the
+                                 brief's "Top 5 artists share" is shown alongside
+                                 it in the dashboard tooltip
     Unique Artist Count        - number of distinct individual artists
     Collaboration Ratio        - share of entries with 2+ credited artists
     Explicit Content Share     - share of entries flagged explicit
@@ -213,7 +213,7 @@ def compute_kpis(entries: pd.DataFrame, credits: pd.DataFrame) -> dict:
 
     return {
         "Artist Concentration Index":
-            artist_counts.head(5).sum() / artist_counts.sum(),
+            float(((artist_counts / artist_counts.sum()) ** 2).sum() * 10000),
         "Unique Artist Count": artist_counts.size,
         "Collaboration Ratio": entries["is_collab"].mean(),
         "Explicit Content Share": entries["is_explicit"].mean(),
@@ -233,7 +233,7 @@ def concentration_hhi(credits: pd.DataFrame) -> float:
 
 # How each KPI is displayed in the app
 KPI_FORMATS = {
-    "Artist Concentration Index": "{:.1%}",
+    "Artist Concentration Index": "{:,.1f}",
     "Unique Artist Count": "{:,.0f}",
     "Collaboration Ratio": "{:.1%}",
     "Explicit Content Share": "{:.1%}",
