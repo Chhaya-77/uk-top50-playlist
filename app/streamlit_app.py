@@ -113,27 +113,61 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: 6px 10px 2px 10
 }
 .chip b { color:#EDE9FE; font-weight:600; }
 
-/* ---------- KPI cards ---------- */
+/* ---------- KPI cards & responsive grid ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+}
 .kpi {
-  position:relative; padding:18px 18px 16px; border-radius:20px;
+  position:relative; padding:16px 16px 14px; border-radius:20px;
   background: linear-gradient(150deg, rgba(36,26,66,.95) 0%, rgba(22,15,42,.95) 100%);
   border:1px solid rgba(167,139,250,.18);
   box-shadow: 0 20px 45px -32px #000, inset 0 1px 0 rgba(255,255,255,.05);
-  min-height: 148px; display:flex; flex-direction:column; justify-content:space-between;
+  min-height: 142px; height: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  display:flex; flex-direction:column; justify-content:space-between;
 }
-.kpi .label { font-size:.78rem; color:#A5A0C0; font-weight:500; letter-spacing:.02em; }
-.kpi .row { display:flex; align-items:center; gap:14px; }
-.kpi .val { font-size:1.72rem; font-weight:700; color:#F5F3FF; letter-spacing:-.02em; }
-.kpi .note { font-size:.68rem; color:#8B85A8; }
+.kpi .label { font-size:.78rem; color:#A5A0C0; font-weight:500; letter-spacing:.02em; line-height:1.3; }
+.kpi .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0; }
+.kpi .val { font-size:clamp(1.35rem, 1.75vw, 1.72rem); font-weight:700; color:#F5F3FF; letter-spacing:-.02em; white-space:nowrap; }
+.kpi .note { font-size:.68rem; color:#8B85A8; line-height:1.35; }
 .ring {
-  width:52px; height:52px; border-radius:50%; flex:0 0 52px;
+  width:50px; height:50px; border-radius:50%; flex:0 0 50px;
   display:grid; place-items:center; position:relative;
 }
 .ring::after {
   content:""; position:absolute; inset:6px; border-radius:50%;
   background: #17102B;
 }
-.ring span { position:relative; z-index:1; font-size:.62rem; color:#C9C4E4; }
+.ring span { position:relative; z-index:1; font-size:.62rem; font-weight:600; color:#C9C4E4; }
+
+@media (max-width: 1440px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .chips { justify-content: flex-start; }
+  .hero h1 { font-size: 1.65rem; }
+  div[data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; }
+  div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
+    min-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
+@media (max-width: 820px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .block-container { padding-left: 0.9rem !important; padding-right: 0.9rem !important; padding-top: 1rem !important; }
+  .hero h1 { font-size: 1.38rem; }
+  div[data-baseweb="tab-list"] { flex-wrap: wrap !important; row-gap: 6px !important; }
+  button[data-baseweb="tab"] { padding: 6px 12px !important; font-size: 0.82rem !important; }
+}
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
 
 /* ---------- section titles ---------- */
 .sec { margin: 4px 0 14px 0; }
@@ -187,14 +221,16 @@ def section(title: str, sub: str = "") -> None:
 
 
 def kpi_card(label: str, value: str, note: str, fraction: float, ring_color: str) -> str:
-    pct = max(0.0, min(1.0, fraction)) * 360
+    clamped = max(0.0, min(1.0, float(fraction)))
+    pct = clamped * 360
+    pct_label = int(round(clamped * 100))
     return f"""
     <div class="kpi">
       <div class="label">{label}</div>
       <div class="row">
         <div class="val">{value}</div>
         <div class="ring" style="background: conic-gradient({ring_color} {pct}deg, rgba(167,139,250,.14) 0deg);">
-          <span>{int(round(fraction * 100))}%</span>
+          <span>{pct_label}%</span>
         </div>
       </div>
       <div class="note">{note}</div>
@@ -305,13 +341,13 @@ rings = {
     "Content Variety Index": (kpis["Content Variety Index"] / 0.1, LIME,
                               "Distinct songs ÷ chart entries"),
 }
-cols = st.columns(6, gap="small")
-for col, (name, value) in zip(cols, kpis.items()):
+cards_html = []
+for name, value in kpis.items():
     shown = "—" if value is None or (isinstance(value, float) and np.isnan(value)) \
         else KPI_FORMATS[name].format(value)
     frac, color, note = rings[name]
-    with col:
-        st.markdown(kpi_card(name, shown, note, frac, color), unsafe_allow_html=True)
+    cards_html.append(kpi_card(name, shown, note, frac, color))
+st.markdown(f"<div class='kpi-grid'>{''.join(cards_html)}</div>", unsafe_allow_html=True)
 
 st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
@@ -601,19 +637,44 @@ with tab4:
     with left:
         with st.container(border=True):
             section("Release formats, then release size",
-                    "Sunburst: label on the inside ring, size of the parent release on the outside.")
-            size = pd.cut(df["total_tracks"], [0, 1, 9, 14, 200],
-                          labels=["1 track", "2–9 tracks", "10–14 tracks", "15+ tracks"])
-            tree = (df.assign(size=size.astype(str))
-                    .groupby(["album_type", "size"]).size()
-                    .rename("entries").reset_index())
-            fig = px.sunburst(tree, path=["album_type", "size"], values="entries",
-                              color="album_type",
-                              color_discrete_map={"Album": VIOLET, "Single": CYAN})
-            fig.update_traces(textinfo="label+percent parent", textfont=dict(size=11),
-                              marker=dict(line=dict(color="#0D0818", width=2)),
-                              hovertemplate="%{label}: %{value:,} entries<extra></extra>")
-            st.plotly_chart(style_fig(fig, 400, showlegend=False), width="stretch")
+                    "Ordered breakdown by release size (1 track to 15+ tracks) and format (Single vs Album).")
+            size_order = ["1 track", "2–9 tracks", "10–14 tracks", "15+ tracks"]
+            size = pd.cut(df["total_tracks"], [0, 1, 9, 14, 200], labels=size_order)
+            grouped = (df.assign(size=size)
+                       .groupby(["size", "album_type"], observed=True).size()
+                       .unstack(fill_value=0)
+                       .reindex(size_order, fill_value=0))
+            total_entries = max(len(df), 1)
+            max_val = max(int(grouped.values.max()), 1) if grouped.size else 1
+
+            fig = go.Figure()
+            for fmt, color in [("Single", CYAN), ("Album", VIOLET)]:
+                if fmt in grouped.columns:
+                    vals = grouped[fmt].values
+                    labels = [
+                        f"{v:,} ({v / total_entries * 100:.1f}%)" if v > 0 else ""
+                        for v in vals
+                    ]
+                    fig.add_trace(go.Bar(
+                        y=size_order,
+                        x=vals,
+                        name=fmt,
+                        orientation="h",
+                        marker=dict(color=color, line=dict(color="#0D0818", width=1)),
+                        text=labels,
+                        textposition="outside",
+                        textfont=dict(size=11, color="#EDE9FE"),
+                        cliponaxis=False,
+                        hovertemplate="<b>%{y}</b> · " + fmt + "<br>%{x:,} entries<extra></extra>",
+                    ))
+            fig.update_layout(
+                barmode="group",
+                bargap=0.24,
+                bargroupgap=0.10,
+                yaxis=dict(autorange="reversed", title=""),
+                xaxis=dict(title="Chart entries", range=[0, max_val * 1.28]),
+            )
+            st.plotly_chart(style_fig(fig, 430, showlegend=True, legend_y=-0.16), width="stretch")
 
     with right:
         with st.container(border=True):
