@@ -452,25 +452,27 @@ with tab2:
             band = pd.cut(df["position"], [0, 10, 20, 30, 40, 50],
                           labels=["1–10", "11–20", "21–30", "31–40", "41–50"])
             share = df.groupby(band, observed=True)["is_collab"].mean().mul(100)
+            y_max = max(float(share.values.max()) * 1.35, 10.0) if len(share) else 10.0
             fig = go.Figure(go.Bar(
                 x=share.index.astype(str), y=share.values,
                 marker=dict(color=share.values, colorscale=[[0, "#2E2352"], [1, PINK]],
                             line=dict(color="rgba(244,114,182,.4)", width=1)),
                 hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
-            fig.update_yaxes(title="% of entries", range=[0, max(share.values) * 1.35])
+            fig.update_yaxes(title="% of entries", range=[0, y_max])
             st.plotly_chart(style_fig(fig, 210, showlegend=False), width="stretch")
 
     with right:
+        graph = nx.Graph()
+        for acts in df.loc[df["is_collab"], "artists_list"]:
+            for a, b in zip(acts, acts[1:]):
+                if graph.has_edge(a, b):
+                    graph[a][b]["weight"] += 1
+                else:
+                    graph.add_edge(a, b, weight=1)
+
         with st.container(border=True):
             section("The collaboration graph",
                     "Nodes are acts, links are shared entries; size follows appearances. Hover to read a pairing.")
-            graph = nx.Graph()
-            for acts in df.loc[df["is_collab"], "artists_list"]:
-                for a, b in zip(acts, acts[1:]):
-                    if graph.has_edge(a, b):
-                        graph[a][b]["weight"] += 1
-                    else:
-                        graph.add_edge(a, b, weight=1)
             if graph.number_of_edges():
                 deg = dict(graph.degree(weight="weight"))
                 keep = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1],
@@ -506,23 +508,29 @@ with tab2:
                 fig.update_layout(hovermode="closest",
                                   margin=dict(l=8, r=8, t=8, b=8))
                 st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
+            else:
+                st.info("No collaborative tracks match the current filter selection.")
 
         with st.container(border=True):
             section("Who pairs with whom",
                     "Shared entries between the twelve most connected acts.")
-            acts = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1], reverse=True)[:12]]
-            matrix = pd.DataFrame(0, index=acts, columns=acts)
-            for u, v, data in graph.edges(data=True):
-                if u in acts and v in acts:
-                    matrix.loc[u, v] = matrix.loc[v, u] = data["weight"]
-            fig = go.Figure(go.Heatmap(
-                z=matrix.values, x=acts, y=acts,
-                colorscale=[[0, "#150E28"], [0.4, "#3B2A6B"], [1, CYAN]],
-                showscale=False, xgap=2, ygap=2,
-                hovertemplate="%{y} × %{x}: %{z} entries<extra></extra>"))
-            fig.update_xaxes(tickangle=-35, tickfont=dict(size=9))
-            fig.update_yaxes(tickfont=dict(size=9))
-            st.plotly_chart(style_fig(fig, 330, showlegend=False), width="stretch")
+            if graph.number_of_edges():
+                deg = dict(graph.degree(weight="weight"))
+                acts = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1], reverse=True)[:12]]
+                matrix = pd.DataFrame(0, index=acts, columns=acts)
+                for u, v, data in graph.edges(data=True):
+                    if u in acts and v in acts:
+                        matrix.loc[u, v] = matrix.loc[v, u] = data["weight"]
+                fig = go.Figure(go.Heatmap(
+                    z=matrix.values, x=acts, y=acts,
+                    colorscale=[[0, "#150E28"], [0.4, "#3B2A6B"], [1, CYAN]],
+                    showscale=False, xgap=2, ygap=2,
+                    hovertemplate="%{y} × %{x}: %{z} entries<extra></extra>"))
+                fig.update_xaxes(tickangle=-35, tickfont=dict(size=9))
+                fig.update_yaxes(tickfont=dict(size=9))
+                st.plotly_chart(style_fig(fig, 330, showlegend=False), width="stretch")
+            else:
+                st.info("Select 'All' or 'Collaboration' in the sidebar to view pairing connections.")
 
 # ============================================================ 3 explicit
 with tab3:
@@ -542,7 +550,7 @@ with tab3:
         fig.add_hline(y=overall, line=dict(color=CYAN, width=1.2, dash="dot"))
         fig.add_annotation(x=monthly["month"].iloc[0], y=overall, text=f"overall {overall:.1f}%",
                            showarrow=False, yshift=12, font=dict(color=CYAN, size=11))
-        fig.update_yaxes(title="% of entries", range=[0, max(monthly["share"]) * 1.3])
+        fig.update_yaxes(title="% of entries", range=[0, max(float(monthly["share"].max()) * 1.3, 5.0) if len(monthly) else 5.0])
         st.plotly_chart(style_fig(fig, 300, showlegend=False), width="stretch")
 
     left, right = st.columns([3, 2], gap="medium")
@@ -575,14 +583,16 @@ with tab3:
     with right:
         with st.container(border=True):
             section("Explicit by rank band")
-            band_share = df.groupby(band, observed=True)["is_explicit"].mean().mul(100)
+            exp_band = pd.cut(df["position"], [0, 10, 20, 30, 40, 50],
+                              labels=["1–10", "11–20", "21–30", "31–40", "41–50"])
+            band_share = df.groupby(exp_band, observed=True)["is_explicit"].mean().mul(100)
             fig = go.Figure(go.Bar(
                 x=band_share.index.astype(str), y=band_share.values,
                 marker=dict(color=band_share.values,
                             colorscale=[[0, "#2E2352"], [1, PINK]],
                             line=dict(color="rgba(244,114,182,.45)", width=1)),
                 hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
-            fig.update_yaxes(title="% explicit", range=[0, max(band_share.values) * 1.3])
+            fig.update_yaxes(title="% explicit", range=[0, max(float(band_share.values.max()) * 1.3, 5.0) if len(band_share) else 5.0])
             st.plotly_chart(style_fig(fig, 360, showlegend=False), width="stretch")
 
 # ============================================================ 4 album type
@@ -632,7 +642,7 @@ with tab4:
                           labels=["1–10", "11–20", "21–30", "31–40", "41–50"])
             grid = (df.assign(size=size.astype(str), band=band)
                     .groupby(["size", "band"], observed=True).size().unstack(fill_value=0))
-            grid = grid.reindex(["1 track", "2–9 tracks", "10–14 tracks", "15+ tracks"])
+            grid = grid.reindex(["1 track", "2–9 tracks", "10–14 tracks", "15+ tracks"]).fillna(0)
             fig = go.Figure(go.Heatmap(
                 z=grid.values, x=[str(c) for c in grid.columns], y=grid.index,
                 colorscale=[[0, "#150E28"], [0.35, "#3B2A6B"], [1, CYAN]],
@@ -664,20 +674,24 @@ with tab5:
         with st.container(border=True):
             section("Duration against popularity",
                     "One dot per entry; colour marks explicit content.")
-            sample = df.dropna(subset=["popularity"]).sample(min(len(df), 5000), random_state=5)
-            fig = px.scatter(sample, x="duration_min", y="popularity",
-                             color=sample["is_explicit"].map({True: "Explicit", False: "Clean"}),
-                             color_discrete_map={"Explicit": PINK, "Clean": CYAN},
-                             opacity=0.45)
-            fig.update_traces(marker=dict(size=5, line=dict(width=0)))
-            fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
-            fig.update_yaxes(title="Popularity score")
-            fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
-                                          title_text="",
-                                          bgcolor="rgba(13,8,24,.55)",
-                                          bordercolor="rgba(167,139,250,.25)",
-                                          borderwidth=1))
-            st.plotly_chart(style_fig(fig, 380), width="stretch")
+            pop_df = df.dropna(subset=["popularity"])
+            if len(pop_df):
+                sample = pop_df.sample(min(len(pop_df), 5000), random_state=5)
+                fig = px.scatter(sample, x="duration_min", y="popularity",
+                                 color=sample["is_explicit"].map({True: "Explicit", False: "Clean"}),
+                                 color_discrete_map={"Explicit": PINK, "Clean": CYAN},
+                                 opacity=0.45)
+                fig.update_traces(marker=dict(size=5, line=dict(width=0)))
+                fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
+                fig.update_yaxes(title="Popularity score")
+                fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
+                                              title_text="",
+                                              bgcolor="rgba(13,8,24,.55)",
+                                              bordercolor="rgba(167,139,250,.25)",
+                                              borderwidth=1))
+                st.plotly_chart(style_fig(fig, 380), width="stretch")
+            else:
+                st.info("No popularity data available for the active filter selection.")
 
     with st.container(border=True):
         section("Short-form vs long-form",
