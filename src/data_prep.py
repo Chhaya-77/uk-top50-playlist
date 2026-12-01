@@ -36,6 +36,8 @@ PROTECTED_ACTS = [
     "Chase & Status",
     "Earth, Wind & Fire",
     "Richy Mitch & The Coal Miners",
+    "Baddiel, Skinner & Lightning Seeds",
+    'Bobby "Boris" Pickett & The Crypt-Kickers',
 ]
 
 # Credits that are not artists (a remix tag that slipped into the artist field)
@@ -64,9 +66,8 @@ def normalize_artist(name: str) -> str:
 def split_artists(artist_field: str) -> list:
     """Split a credit like 'Chase & Status & Stormzy' into individual artists.
 
-    The brief asks us to split on "&". Note this also splits duo names
-    such as "Chase & Status" into "Chase" and "Status" - we keep the rule
-    as given so every team member gets the same numbers.
+    Collaborations are split on "&", while compound band names listed in
+    PROTECTED_ACTS (e.g. "Chase & Status", "Earth, Wind & Fire") remain whole.
     """
     text = str(artist_field)
     protected = {}

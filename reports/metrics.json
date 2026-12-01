@@ -10,15 +10,15 @@
     "missing_popularity": 136
   },
   "kpis": {
-    "Artist Concentration Index": 116.3449,
-    "Unique Artist Count": 357,
-    "Collaboration Ratio": 0.1775,
+    "Artist Concentration Index": 116.3916,
+    "Unique Artist Count": 356,
+    "Collaboration Ratio": 0.1773,
     "Explicit Content Share": 0.3204,
     "Single vs Album Ratio": 0.6597,
     "Content Variety Index": 0.0289
   },
   "kpi_notes": {
-    "Artist Concentration Index": "top-5 artists' share of artist appearances; Herfindahl on the same shares = 116.3",
+    "Artist Concentration Index": "top-5 artists' share of artist appearances; Herfindahl on the same shares = 116.4",
     "Content Variety Index": "distinct songs / chart entries"
   },
   "avg_unique_artists_per_day": 48.5,
@@ -28,7 +28,7 @@
     "11-50": {
       "entries": 22200,
       "explicit_share_pct": 29.95,
-      "collaboration_share_pct": 17.58,
+      "collaboration_share_pct": 17.57,
       "single_share_pct": 36.18,
       "avg_duration_min": 3.31,
       "avg_popularity": 86.2,
@@ -37,7 +37,7 @@
     "Top 10": {
       "entries": 5550,
       "explicit_share_pct": 40.38,
-      "collaboration_share_pct": 18.45,
+      "collaboration_share_pct": 18.38,
       "single_share_pct": 54.04,
       "avg_duration_min": 3.23,
       "avg_popularity": 91.3,
@@ -49,7 +49,7 @@
       "position_band": "1-10",
       "entries": 5550,
       "explicit_share_pct": 40.38,
-      "collaboration_share_pct": 18.45
+      "collaboration_share_pct": 18.38
     },
     {
       "position_band": "11-20",
@@ -67,7 +67,7 @@
       "position_band": "31-40",
       "entries": 5550,
       "explicit_share_pct": 28.43,
-      "collaboration_share_pct": 16.09
+      "collaboration_share_pct": 16.04
     },
     {
       "position_band": "41-50",
@@ -116,15 +116,15 @@
       "month": "2024-10",
       "entries": 1550,
       "explicit_share_pct": 40.13,
-      "collaboration_share_pct": 19.48,
-      "unique_artists": 81
+      "collaboration_share_pct": 19.42,
+      "unique_artists": 80
     },
     {
       "month": "2024-11",
       "entries": 1500,
       "explicit_share_pct": 28.27,
-      "collaboration_share_pct": 16.4,
-      "unique_artists": 105
+      "collaboration_share_pct": 16.33,
+      "unique_artists": 104
     },
     {
       "month": "2024-12",
@@ -179,7 +179,7 @@
       "month": "2025-07",
       "entries": 1500,
       "explicit_share_pct": 31.27,
-      "collaboration_share_pct": 13.33,
+      "collaboration_share_pct": 13.07,
       "unique_artists": 75
     },
     {
@@ -207,8 +207,8 @@
       "month": "2025-11",
       "entries": 1350,
       "explicit_share_pct": 31.19,
-      "collaboration_share_pct": 13.19,
-      "unique_artists": 88
+      "collaboration_share_pct": 13.11,
+      "unique_artists": 87
     }
   ],
   "album_size_profile": [
@@ -285,9 +285,9 @@
     "4:00+": 16.38
   },
   "collaboration_network": {
-    "acts_with_a_collaboration": 158,
-    "distinct_collaborating_pairs": 141,
-    "avg_weighted_degree": 106.4,
+    "acts_with_a_collaboration": 156,
+    "distinct_collaborating_pairs": 140,
+    "avg_weighted_degree": 107.7,
     "most_connected_acts": [
       {
         "artist": "D-Block Europe",
@@ -394,7 +394,7 @@
       "explicit_share": 0.184,
       "collaboration_share": 0.0,
       "single_share": 0.004,
-      "appearance_share_pct": 6.076
+      "appearance_share_pct": 6.077
     },
     {
       "artist_name": "Sabrina Carpenter",
@@ -406,7 +406,7 @@
       "explicit_share": 0.749,
       "collaboration_share": 0.0,
       "single_share": 0.286,
-      "appearance_share_pct": 2.801
+      "appearance_share_pct": 2.802
     },
     {
       "artist_name": "Billie Eilish",
@@ -418,7 +418,7 @@
       "explicit_share": 0.0,
       "collaboration_share": 0.078,
       "single_share": 0.324,
-      "appearance_share_pct": 2.577
+      "appearance_share_pct": 2.578
     },
     {
       "artist_name": "Olivia Rodrigo",
@@ -442,7 +442,7 @@
       "explicit_share": 0.197,
       "collaboration_share": 0.0,
       "single_share": 0.353,
-      "appearance_share_pct": 1.842
+      "appearance_share_pct": 1.843
     },
     {
       "artist_name": "Benson Boone",
@@ -454,7 +454,7 @@
       "explicit_share": 0.0,
       "collaboration_share": 0.0,
       "single_share": 0.149,
-      "appearance_share_pct": 1.56
+      "appearance_share_pct": 1.561
     },
     {
       "artist_name": "Central Cee",
@@ -478,7 +478,7 @@
       "explicit_share": 0.81,
       "collaboration_share": 0.124,
       "single_share": 0.186,
-      "appearance_share_pct": 1.499
+      "appearance_share_pct": 1.5
     },
     {
       "artist_name": "The Killers",
@@ -502,7 +502,7 @@
       "explicit_share": 0.004,
       "collaboration_share": 0.0,
       "single_share": 0.967,
-      "appearance_share_pct": 1.406
+      "appearance_share_pct": 1.407
     },
     {
       "artist_name": "Chase & Status",
@@ -538,7 +538,7 @@
       "explicit_share": 1.0,
       "collaboration_share": 0.801,
       "single_share": 0.801,
-      "appearance_share_pct": 1.284
+      "appearance_share_pct": 1.285
     },
     {
       "artist_name": "Teddy Swims",

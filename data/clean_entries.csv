@@ -8235,7 +8235,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2024-10-29,34,You Are In Love (Taylor's Version),Taylor Swift,,267389,Album,21,False,https://i.scdn.co/image/ab67616d0000b2735cc1de8fa9b7c2f27af04958,False,Taylor Swift,1,False,Solo,4.456483333333333,11-50
 2024-10-29,35,adore u,Fred again.. & Obongjayar,84.0,220653,Single,1,False,https://i.scdn.co/image/ab67616d0000b273f14e70dbc29485778e114039,False,Fred again.. | Obongjayar,2,True,Collaboration,3.67755,11-50
 2024-10-29,36,Asking,Sonny Fodera & MK & Clementine Douglas,79.0,191590,Single,1,False,https://i.scdn.co/image/ab67616d0000b273134ef642daa4982eef39577c,False,Sonny Fodera | MK | Clementine Douglas,3,True,Collaboration,3.1931666666666665,11-50
-2024-10-29,37,Monster Mash,"Bobby ""Boris"" Pickett & The Crypt-Kickers",77.0,192040,Album,16,False,https://i.scdn.co/image/ab67616d0000b273edf6710f9c0cd81e37fcaf3d,False,"Bobby ""Boris"" Pickett | The Crypt-Kickers",2,True,Collaboration,3.2006666666666668,11-50
+2024-10-29,37,Monster Mash,"Bobby ""Boris"" Pickett & The Crypt-Kickers",77.0,192040,Album,16,False,https://i.scdn.co/image/ab67616d0000b273edf6710f9c0cd81e37fcaf3d,False,"Bobby ""Boris"" Pickett & The Crypt-Kickers",1,False,Solo,3.2006666666666668,11-50
 2024-10-29,38,(It Goes Like) Nanana - Edit,Peggy Gou,92.0,231545,Single,1,False,https://i.scdn.co/image/ab67616d0000b2739a8459318ff1a68ecfd74522,False,Peggy Gou,1,False,Solo,3.8590833333333334,11-50
 2024-10-29,39,Thriller,Michael Jackson,72.0,357800,Album,9,False,https://i.scdn.co/image/ab67616d0000b273de437d960dda1ac0a3586d97,False,Michael Jackson,1,False,Solo,5.963333333333333,11-50
 2024-10-29,40,Mr. Brightside,The Killers,88.0,222973,Album,12,False,https://i.scdn.co/image/ab67616d0000b273ccdddd46119a4ff53eaf1f5d,False,The Killers,1,False,Solo,3.7162166666666665,11-50
@@ -8353,7 +8353,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2024-11-01,2,Strangers,Kenya Grace,98.0,172964,Single,1,False,https://i.scdn.co/image/ab67616d0000b2734756c2e9ae436437cd75e9f3,False,Kenya Grace,1,False,Solo,2.8827333333333334,Top 10
 2024-11-01,3,greedy,Tate McRae,99.0,131872,Single,1,True,https://i.scdn.co/image/ab67616d0000b27322fd802bc61db666c7c81aa8,False,Tate McRae,1,False,Solo,2.1978666666666666,Top 10
 2024-11-01,4,Now That We Don't Talk (Taylor's Version) (From The Vault),Taylor Swift,87.0,146436,Album,21,False,https://i.scdn.co/image/ab67616d0000b2735cc1de8fa9b7c2f27af04958,False,Taylor Swift,1,False,Solo,2.4406,Top 10
-2024-11-01,5,Monster Mash,"Bobby ""Boris"" Pickett & The Crypt-Kickers",80.0,192040,Album,16,False,https://i.scdn.co/image/ab67616d0000b273edf6710f9c0cd81e37fcaf3d,False,"Bobby ""Boris"" Pickett | The Crypt-Kickers",2,True,Collaboration,3.2006666666666668,Top 10
+2024-11-01,5,Monster Mash,"Bobby ""Boris"" Pickett & The Crypt-Kickers",80.0,192040,Album,16,False,https://i.scdn.co/image/ab67616d0000b273edf6710f9c0cd81e37fcaf3d,False,"Bobby ""Boris"" Pickett & The Crypt-Kickers",1,False,Solo,3.2006666666666668,Top 10
 2024-11-01,6,Prada,cassö & RAYE & D-Block Europe,94.0,132359,Single,1,True,https://i.scdn.co/image/ab67616d0000b273e4b7dccdfd54375ded9ccc5c,False,cassö | RAYE | D-Block Europe,3,True,Collaboration,2.205983333333333,Top 10
 2024-11-01,7,This Is Halloween,Various Artists,58.0,196560,Album,20,False,https://i.scdn.co/image/ab67616d0000b273ff2684642c23615f628260ba,True,Various Artists,1,False,Solo,3.276,Top 10
 2024-11-01,8,Water,Tyla,95.0,200255,Single,1,False,https://i.scdn.co/image/ab67616d0000b273d20231861e86a6f74ef2393e,False,Tyla,1,False,Solo,3.3375833333333333,Top 10
@@ -19883,7 +19883,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-06-21,32,Riptide,Vance Joy,81.0,204280,Album,13,False,https://i.scdn.co/image/ab67616d0000b273d3ce97395ff522b0d70c1094,False,Vance Joy,1,False,Solo,3.4046666666666665,11-50
 2025-06-21,33,I Don't Wanna Wait,David Guetta & OneRepublic,85.0,149667,Single,2,False,https://i.scdn.co/image/ab67616d0000b2732f479a6c1825c1f29e0a3d49,False,David Guetta | OneRepublic,2,True,Collaboration,2.49445,11-50
 2025-06-21,34,As It Was,Harry Styles,88.0,167303,Album,13,False,https://i.scdn.co/image/ab67616d0000b2732e8ed79e177ff6011076f5f0,False,Harry Styles,1,False,Solo,2.7883833333333334,11-50
-2025-06-21,35,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds",56.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.806,11-50
+2025-06-21,35,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds & Lightning Seeds",56.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner & Lightning Seeds | Lightning Seeds",2,True,Collaboration,3.806,11-50
 2025-06-21,36,HOT TO GO!,Chappell Roan,81.0,184841,Album,14,False,https://i.scdn.co/image/ab67616d0000b27396fa88fb1789be437d5cb4b6,False,Chappell Roan,1,False,Solo,3.0806833333333334,11-50
 2025-06-21,37,WILDFLOWER,Billie Eilish,87.0,261466,Album,10,False,https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62,False,Billie Eilish,1,False,Solo,4.357766666666667,11-50
 2025-06-21,38,Who’s Afraid of Little Old Me?,Taylor Swift,78.0,334084,Album,16,False,https://i.scdn.co/image/ab67616d0000b2735076e4160d018e378f488c33,False,Taylor Swift,1,False,Solo,5.568066666666667,11-50
@@ -20389,7 +20389,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-01,38,Red Wine Supernova,Chappell Roan,86.0,192720,Album,14,True,https://i.scdn.co/image/ab67616d0000b27396fa88fb1789be437d5cb4b6,False,Chappell Roan,1,False,Solo,3.212,11-50
 2025-07-01,39,A Sky Full of Stars,Coldplay,86.0,267866,Album,9,False,https://i.scdn.co/image/ab67616d0000b273e5a95573f1b91234630fd2cf,False,Coldplay,1,False,Solo,4.464433333333333,11-50
 2025-07-01,40,Feather,Sabrina Carpenter,89.0,185552,Album,17,True,https://i.scdn.co/image/ab67616d0000b2730f45623be014a592a5815827,False,Sabrina Carpenter,1,False,Solo,3.0925333333333334,11-50
-2025-07-01,41,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds",60.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.806,11-50
+2025-07-01,41,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds & Lightning Seeds",60.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner & Lightning Seeds | Lightning Seeds",2,True,Collaboration,3.806,11-50
 2025-07-01,42,What You Know,Two Door Cinema Club,73.0,191706,Album,10,False,https://i.scdn.co/image/ab67616d0000b273585f3d70dce678a5978a0941,False,Two Door Cinema Club,1,False,Solo,3.1951,11-50
 2025-07-01,43,feelslikeimfallinginlove,Coldplay,80.0,237803,Single,1,False,https://i.scdn.co/image/ab67616d0000b27390ac383add08fbff7286958c,False,Coldplay,1,False,Solo,3.9633833333333333,11-50
 2025-07-01,44,Viva La Vida,Coldplay,84.0,242373,Album,10,False,https://i.scdn.co/image/ab67616d0000b273e21cc1db05580b6f2d2a3b6e,False,Coldplay,1,False,Solo,4.03955,11-50
@@ -20719,7 +20719,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-08,18,Cruel Summer,Taylor Swift,92.0,178426,Album,18,False,https://i.scdn.co/image/ab67616d0000b273e787cffec20aa2a396a61647,False,Taylor Swift,1,False,Solo,2.9737666666666667,11-50
 2025-07-08,19,LUNCH,Billie Eilish,95.0,179586,Album,10,False,https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62,False,Billie Eilish,1,False,Solo,2.9931,11-50
 2025-07-08,20,Slow It Down,Benson Boone,89.0,161831,Album,15,False,https://i.scdn.co/image/ab67616d0000b273cc04ff3e70e146ba9abacf40,False,Benson Boone,1,False,Solo,2.6971833333333333,11-50
-2025-07-08,21,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds",62.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.806,11-50
+2025-07-08,21,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds & Lightning Seeds",62.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner & Lightning Seeds | Lightning Seeds",2,True,Collaboration,3.806,11-50
 2025-07-08,22,Belong Together,Mark Ambor,91.0,148317,Single,1,False,https://i.scdn.co/image/ab67616d0000b273ed71b8008aaa879622f8c3b5,False,Mark Ambor,1,False,Solo,2.47195,11-50
 2025-07-08,23,i like the way you kiss me,Artemas,95.0,142514,Single,1,False,https://i.scdn.co/image/ab67616d0000b273e67611dbbf69a90d0b6cb738,False,Artemas,1,False,Solo,2.3752333333333335,11-50
 2025-07-08,24,KEHLANI,Jordan Adetunji,69.0,122360,Single,3,False,https://i.scdn.co/image/ab67616d0000b273f2cd132495d61b0da6a900d2,False,Jordan Adetunji,1,False,Solo,2.0393333333333334,11-50
@@ -20864,7 +20864,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-12,13,Stick Season,Noah Kahan,90.0,182346,Album,14,False,https://i.scdn.co/image/ab67616d0000b2736ee35072df1af802cca09918,False,Noah Kahan,1,False,Solo,3.0391,11-50
 2025-07-12,14,Lose Control,Teddy Swims,90.0,210688,Album,10,False,https://i.scdn.co/image/ab67616d0000b2731a0323cc23419360a34a3ace,False,Teddy Swims,1,False,Solo,3.5114666666666667,11-50
 2025-07-12,15,MILLION DOLLAR BABY,Tommy Richman,94.0,155151,Single,2,False,https://i.scdn.co/image/ab67616d0000b27301c0cd5da820e6128655854f,False,Tommy Richman,1,False,Solo,2.58585,11-50
-2025-07-12,16,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds",63.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.806,11-50
+2025-07-12,16,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds & Lightning Seeds",63.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner & Lightning Seeds | Lightning Seeds",2,True,Collaboration,3.806,11-50
 2025-07-12,17,BAND4BAND (feat. Lil Baby),Central Cee & Lil Baby,91.0,140733,Single,1,True,https://i.scdn.co/image/ab67616d0000b2737b588bf0555bde606f8b27c7,False,Central Cee | Lil Baby,2,True,Collaboration,2.34555,11-50
 2025-07-12,18,Fortnight (feat. Post Malone),Taylor Swift,91.0,228965,Album,16,False,https://i.scdn.co/image/ab67616d0000b2735076e4160d018e378f488c33,False,Taylor Swift,1,False,Solo,3.8160833333333333,11-50
 2025-07-12,19,LUNCH,Billie Eilish,94.0,179586,Album,10,False,https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62,False,Billie Eilish,1,False,Solo,2.9931,11-50
@@ -20914,7 +20914,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-13,13,Stick Season,Noah Kahan,90.0,182346,Album,14,False,https://i.scdn.co/image/ab67616d0000b2736ee35072df1af802cca09918,False,Noah Kahan,1,False,Solo,3.0391,11-50
 2025-07-13,14,Lose Control,Teddy Swims,90.0,210688,Album,10,False,https://i.scdn.co/image/ab67616d0000b2731a0323cc23419360a34a3ace,False,Teddy Swims,1,False,Solo,3.5114666666666667,11-50
 2025-07-13,15,MILLION DOLLAR BABY,Tommy Richman,95.0,155151,Single,2,False,https://i.scdn.co/image/ab67616d0000b27301c0cd5da820e6128655854f,False,Tommy Richman,1,False,Solo,2.58585,11-50
-2025-07-13,16,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds",64.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.806,11-50
+2025-07-13,16,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds & Lightning Seeds",64.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner & Lightning Seeds | Lightning Seeds",2,True,Collaboration,3.806,11-50
 2025-07-13,17,BAND4BAND (feat. Lil Baby),Central Cee & Lil Baby,91.0,140733,Single,1,True,https://i.scdn.co/image/ab67616d0000b2737b588bf0555bde606f8b27c7,False,Central Cee | Lil Baby,2,True,Collaboration,2.34555,11-50
 2025-07-13,18,Fortnight (feat. Post Malone),Taylor Swift,92.0,228965,Album,16,False,https://i.scdn.co/image/ab67616d0000b2735076e4160d018e378f488c33,False,Taylor Swift,1,False,Solo,3.8160833333333333,11-50
 2025-07-13,19,LUNCH,Billie Eilish,95.0,179586,Album,10,False,https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62,False,Billie Eilish,1,False,Solo,2.9931,11-50
@@ -20992,14 +20992,14 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-14,41,i like the way you kiss me,Artemas,50.0,142514,Album,14,False,https://i.scdn.co/image/ab67616d0000b2738976bb29d48de71fa31a3644,False,Artemas,1,False,Solo,2.3752333333333335,11-50
 2025-07-14,42,Scared To Start,Michael Marcagi,88.0,159636,Single,1,False,https://i.scdn.co/image/ab67616d0000b27351ef67c49732e45cd2b26fbe,False,Michael Marcagi,1,False,Solo,2.6606,11-50
 2025-07-14,43,360,Charli xcx,84.0,133805,Album,15,True,https://i.scdn.co/image/ab67616d0000b27388e3822cccfb8f2832c70c2e,False,Charli xcx,1,False,Solo,2.2300833333333334,11-50
-2025-07-14,44,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds",65.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.806,11-50
+2025-07-14,44,Three Lions (Football's Coming Home),"Baddiel, Skinner & Lightning Seeds & Lightning Seeds",65.0,228360,Album,7,False,https://i.scdn.co/image/ab67616d0000b273b898b548c5c60cfe1206a772,False,"Baddiel, Skinner & Lightning Seeds | Lightning Seeds",2,True,Collaboration,3.806,11-50
 2025-07-14,45,Did It First (with Central Cee),Ice Spice & Central Cee,67.0,118002,Single,1,True,https://i.scdn.co/image/ab67616d0000b273dc9f83f20038d54b78c48aeb,False,Ice Spice | Central Cee,2,True,Collaboration,1.9667,11-50
 2025-07-14,46,Kisses (feat. bbyclose),BL3SS & CamrinWatsin & bbyclose,76.0,138246,Single,1,False,https://i.scdn.co/image/ab67616d0000b273b34e59de10e1fcd9133c1816,False,BL3SS | CamrinWatsin | bbyclose,3,True,Collaboration,2.3041,11-50
 2025-07-14,47,I Can Do It With a Broken Heart,Taylor Swift,88.0,218004,Album,16,True,https://i.scdn.co/image/ab67616d0000b2735076e4160d018e378f488c33,False,Taylor Swift,1,False,Solo,3.6334,11-50
 2025-07-14,48,I Don't Wanna Wait,David Guetta & OneRepublic,90.0,149667,Single,2,False,https://i.scdn.co/image/ab67616d0000b2732f479a6c1825c1f29e0a3d49,False,David Guetta | OneRepublic,2,True,Collaboration,2.49445,11-50
 2025-07-14,49,Guess Who’s Back - skit,Eminem,67.0,62868,Album,19,True,https://i.scdn.co/image/ab67616d0000b2731633c43b5695735f7de36487,False,Eminem,1,False,Solo,1.0478,11-50
 2025-07-14,50,DEVIL IS A LIE,Tommy Richman,87.0,130944,Single,1,True,https://i.scdn.co/image/ab67616d0000b273f1708ceacc5e678619364239,False,Tommy Richman,1,False,Solo,2.1824,11-50
-2025-07-15,1,Three Lions 96 - Remastered,"Baddiel, Skinner & Lightning Seeds",44.0,227306,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.7884333333333333,Top 10
+2025-07-15,1,Three Lions 96 - Remastered,"Baddiel, Skinner & Lightning Seeds",44.0,227306,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner & Lightning Seeds",1,False,Solo,3.7884333333333333,Top 10
 2025-07-15,2,Espresso,Sabrina Carpenter,99.0,175459,Single,1,True,https://i.scdn.co/image/ab67616d0000b273659cd4673230913b3918e0d5,False,Sabrina Carpenter,1,False,Solo,2.9243166666666665,Top 10
 2025-07-15,3,Please Please Please,Sabrina Carpenter,98.0,186365,Single,2,True,https://i.scdn.co/image/ab67616d0000b273de84adf0e48248ea2d769c3e,False,Sabrina Carpenter,1,False,Solo,3.1060833333333333,Top 10
 2025-07-15,4,BIRDS OF A FEATHER,Billie Eilish,99.0,210373,Album,10,False,https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62,False,Billie Eilish,1,False,Solo,3.5062166666666665,Top 10
@@ -21033,7 +21033,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-15,32,Mr. Brightside,The Killers,86.0,222973,Album,12,False,https://i.scdn.co/image/ab67616d0000b273ccdddd46119a4ff53eaf1f5d,False,The Killers,1,False,Solo,3.7162166666666665,11-50
 2025-07-15,33,Cruel Summer,Taylor Swift,92.0,178426,Album,18,False,https://i.scdn.co/image/ab67616d0000b273e787cffec20aa2a396a61647,False,Taylor Swift,1,False,Solo,2.9737666666666667,11-50
 2025-07-15,34,Scared To Start,Michael Marcagi,88.0,159636,Single,1,False,https://i.scdn.co/image/ab67616d0000b27351ef67c49732e45cd2b26fbe,False,Michael Marcagi,1,False,Solo,2.6606,11-50
-2025-07-15,35,Three Lions 98 - Remastered,"Baddiel, Skinner & Lightning Seeds",33.0,240292,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,4.004866666666667,11-50
+2025-07-15,35,Three Lions 98 - Remastered,"Baddiel, Skinner & Lightning Seeds",33.0,240292,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner & Lightning Seeds",1,False,Solo,4.004866666666667,11-50
 2025-07-15,36,Belong Together,Mark Ambor,91.0,148317,Single,1,False,https://i.scdn.co/image/ab67616d0000b273ed71b8008aaa879622f8c3b5,False,Mark Ambor,1,False,Solo,2.47195,11-50
 2025-07-15,37,Evil,Eminem,77.0,230358,Album,19,True,https://i.scdn.co/image/ab67616d0000b2731633c43b5695735f7de36487,False,Eminem,1,False,Solo,3.8393,11-50
 2025-07-15,38,Trouble,Eminem,77.0,41487,Album,19,True,https://i.scdn.co/image/ab67616d0000b2731633c43b5695735f7de36487,False,Eminem,1,False,Solo,0.69145,11-50
@@ -21049,7 +21049,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-15,48,As It Was,Harry Styles,92.0,167303,Album,13,False,https://i.scdn.co/image/ab67616d0000b2732e8ed79e177ff6011076f5f0,False,Harry Styles,1,False,Solo,2.7883833333333334,11-50
 2025-07-15,49,NIGHTS LIKE THIS,The Kid LAROI,86.0,86983,Album,20,False,https://i.scdn.co/image/ab67616d0000b2732abb30c6296964d5d07458c2,False,The Kid LAROI,1,False,Solo,1.4497166666666668,11-50
 2025-07-15,50,Antichrist,Eminem,76.0,314226,Album,19,True,https://i.scdn.co/image/ab67616d0000b2731633c43b5695735f7de36487,False,Eminem,1,False,Solo,5.2371,11-50
-2025-07-16,1,Three Lions 96 - Remastered,"Baddiel, Skinner & Lightning Seeds",47.0,227306,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,3.7884333333333333,Top 10
+2025-07-16,1,Three Lions 96 - Remastered,"Baddiel, Skinner & Lightning Seeds",47.0,227306,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner & Lightning Seeds",1,False,Solo,3.7884333333333333,Top 10
 2025-07-16,2,Espresso,Sabrina Carpenter,99.0,175459,Single,1,True,https://i.scdn.co/image/ab67616d0000b273659cd4673230913b3918e0d5,False,Sabrina Carpenter,1,False,Solo,2.9243166666666665,Top 10
 2025-07-16,3,Please Please Please,Sabrina Carpenter,98.0,186365,Single,2,True,https://i.scdn.co/image/ab67616d0000b273de84adf0e48248ea2d769c3e,False,Sabrina Carpenter,1,False,Solo,3.1060833333333333,Top 10
 2025-07-16,4,BIRDS OF A FEATHER,Billie Eilish,99.0,210373,Album,10,False,https://i.scdn.co/image/ab67616d0000b27371d62ea7ea8a5be92d3c1f62,False,Billie Eilish,1,False,Solo,3.5062166666666665,Top 10
@@ -21083,7 +21083,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-07-16,32,Mr. Brightside,The Killers,86.0,222973,Album,12,False,https://i.scdn.co/image/ab67616d0000b273ccdddd46119a4ff53eaf1f5d,False,The Killers,1,False,Solo,3.7162166666666665,11-50
 2025-07-16,33,Cruel Summer,Taylor Swift,92.0,178426,Album,18,False,https://i.scdn.co/image/ab67616d0000b273e787cffec20aa2a396a61647,False,Taylor Swift,1,False,Solo,2.9737666666666667,11-50
 2025-07-16,34,Scared To Start,Michael Marcagi,88.0,159636,Single,1,False,https://i.scdn.co/image/ab67616d0000b27351ef67c49732e45cd2b26fbe,False,Michael Marcagi,1,False,Solo,2.6606,11-50
-2025-07-16,35,Three Lions 98 - Remastered,"Baddiel, Skinner & Lightning Seeds",34.0,240292,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner | Lightning Seeds",2,True,Collaboration,4.004866666666667,11-50
+2025-07-16,35,Three Lions 98 - Remastered,"Baddiel, Skinner & Lightning Seeds",34.0,240292,Single,3,False,https://i.scdn.co/image/ab67616d0000b2734fb86cf461e0bf99bdbabd81,False,"Baddiel, Skinner & Lightning Seeds",1,False,Solo,4.004866666666667,11-50
 2025-07-16,36,Belong Together,Mark Ambor,91.0,148317,Single,1,False,https://i.scdn.co/image/ab67616d0000b273ed71b8008aaa879622f8c3b5,False,Mark Ambor,1,False,Solo,2.47195,11-50
 2025-07-16,37,Evil,Eminem,78.0,230358,Album,19,True,https://i.scdn.co/image/ab67616d0000b2731633c43b5695735f7de36487,False,Eminem,1,False,Solo,3.8393,11-50
 2025-07-16,38,Trouble,Eminem,78.0,41487,Album,19,True,https://i.scdn.co/image/ab67616d0000b2731633c43b5695735f7de36487,False,Eminem,1,False,Solo,0.69145,11-50
@@ -26450,7 +26450,7 @@ date,position,song,artist,popularity,duration_ms,album_type,total_tracks,is_expl
 2025-11-01,49,Mr. Brightside,The Killers,85.0,222973,Album,12,False,https://i.scdn.co/image/ab67616d0000b273ccdddd46119a4ff53eaf1f5d,False,The Killers,1,False,Solo,3.7162166666666665,11-50
 2025-11-01,50,Scared To Start,Michael Marcagi,85.0,159636,Single,1,False,https://i.scdn.co/image/ab67616d0000b27351ef67c49732e45cd2b26fbe,False,Michael Marcagi,1,False,Solo,2.6606,11-50
 2025-11-02,1,Ghostbusters,Ray Parker Jr.,56.0,239133,Album,14,False,https://i.scdn.co/image/ab67616d0000b273ed86c7a97ede8185293c1b8f,True,Ray Parker Jr.,1,False,Solo,3.98555,Top 10
-2025-11-02,2,Monster Mash,"Bobby ""Boris"" Pickett & The Crypt-Kickers",79.0,192040,Album,16,False,https://i.scdn.co/image/ab67616d0000b273edf6710f9c0cd81e37fcaf3d,False,"Bobby ""Boris"" Pickett | The Crypt-Kickers",2,True,Collaboration,3.2006666666666668,Top 10
+2025-11-02,2,Monster Mash,"Bobby ""Boris"" Pickett & The Crypt-Kickers",79.0,192040,Album,16,False,https://i.scdn.co/image/ab67616d0000b273edf6710f9c0cd81e37fcaf3d,False,"Bobby ""Boris"" Pickett & The Crypt-Kickers",1,False,Solo,3.2006666666666668,Top 10
 2025-11-02,3,Taste,Sabrina Carpenter,94.0,157279,Album,12,False,https://i.scdn.co/image/ab67616d0000b273fd8d7a8d96871e791cb1f626,False,Sabrina Carpenter,1,False,Solo,2.6213166666666665,Top 10
 2025-11-02,4,Sailor Song,Gigi Perez,91.0,211978,Single,1,False,https://i.scdn.co/image/ab67616d0000b273e6065f209e0a01986206bd53,False,Gigi Perez,1,False,Solo,3.532966666666667,Top 10
 2025-11-02,5,This Is Halloween,Various Artists,60.0,196186,Album,21,False,https://i.scdn.co/image/ab67616d0000b273c7c4b70ceab165ca1d716467,True,Various Artists,1,False,Solo,3.2697666666666665,Top 10

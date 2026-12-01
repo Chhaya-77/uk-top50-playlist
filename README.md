@@ -48,9 +48,9 @@ British.
 
 | KPI | Definition | Full period |
 | --- | --- | --- |
-| Artist Concentration Index | Herfindahl index over artist appearance shares, 0–10,000 (top five acts hold 15.31% of the 34,416 credits) | 116.3 |
-| Unique Artist Count | Distinct acts after splitting collaborations | 357 |
-| Collaboration Ratio | Share of entries crediting 2+ acts (1.24 acts per track) | 17.75% |
+| Artist Concentration Index | Herfindahl index over artist appearance shares, 0–10,000 (top five acts hold 15.31% of the 34,409 credits) | 116.4 |
+| Unique Artist Count | Distinct acts after splitting collaborations | 356 |
+| Collaboration Ratio | Share of entries crediting 2+ acts (1.24 acts per track) | 17.73% |
 | Explicit Content Share | Share of entries flagged explicit (40.4% in the Top 10) | 32.04% |
 | Single vs Album Ratio | Single entries ÷ album + compilation entries | 0.66 : 1 |
 | Content Variety Index | Distinct songs ÷ playlist entries (803 songs over 27,750 slots) | 0.029 |
@@ -65,9 +65,10 @@ network statistics are supporting breakdowns inside those six areas.
   exactly 50 entries on each of the 555 dates.
 - **Artist names** — Unicode/whitespace tidy, `Charli XCX → Charli xcx`,
   `The Lightning Seeds → Lightning Seeds`, duplicate names counted once.
-- **Collaborations** — split on `&` as the brief asks, but `Chase & Status`,
-  `Earth, Wind & Fire` and `Richy Mitch & The Coal Miners` are band names, so
-  they are kept whole instead of being split into invented collaborators.
+- **Collaborations** — split on `&` as the brief asks, while compound band names
+  (`Chase & Status`, `Earth, Wind & Fire`, `Richy Mitch & The Coal Miners`,
+  `Baddiel, Skinner & Lightning Seeds`, `Bobby "Boris" Pickett & The Crypt-Kickers`)
+  are kept whole instead of being split into invented collaborators.
 - **Album type** — 78 `compilation` rows count as albums (flag kept as
   `is_compilation`).
 - **Popularity** — 136 rows with score 0 are treated as missing.
@@ -97,8 +98,9 @@ no two tabs read the same way:
 | Artist Dominance | lollipop, treemap, gradient area, donut + diverging bars (origin) |
 | Collaboration Network | donut, circular collaboration map, adjacency heatmap |
 | Explicit vs Clean | gradient area, dot strip plot, gradient bars |
-| Album Type | sunburst, inline-labelled 100% bars, heatmap |
+| Album Type | ordered grouped horizontal bars, inline-labelled 100% bars, heatmap |
 | Track Duration | violin, scatter, grouped bars |
+| Data Quality & Methodology | validation rules table, origin attribution audit bar, entity & KPI definitions |
 
 Version control: this directory is a git repository (`git log` shows the
 analysis, dashboard, figures and document commits).

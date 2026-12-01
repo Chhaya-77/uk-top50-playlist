@@ -50,12 +50,13 @@ def analyse() -> dict:
 
     mapping = load_map()
     known = mapping.set_index("artist")["classification"]
-    ex["classification"] = ex["artist_name"].map(known)
-    ex["classified"] = ex["classification"].notna()
+    ex["classification"] = ex["artist_name"].map(known).fillna("Unknown")
+    ex["classified"] = ex["classification"].isin(["UK", "International"])
 
     classified = ex[ex["classified"]]
     uk = classified[classified["classification"].eq("UK")]
     intl = classified[classified["classification"].eq("International")]
+    unk = ex[~ex["classified"]]
 
     per_day = (classified.assign(is_uk=classified["classification"].eq("UK"))
                .groupby("date")
@@ -80,6 +81,7 @@ def analyse() -> dict:
         "classified_appearances_pct": round(float(ex["classified"].mean() * 100), 2),
         "uk_appearances": int(len(uk)),
         "international_appearances": int(len(intl)),
+        "unknown_appearances": int(len(unk)),
         "uk_share_pct": round(float(uk.shape[0] / max(classified.shape[0], 1) * 100), 2),
         "international_share_pct": round(float(intl.shape[0] / max(classified.shape[0], 1) * 100), 2),
         "avg_daily_uk_share_pct": round(float(per_day["uk_share_pct"].mean()), 2),
@@ -91,7 +93,7 @@ def analyse() -> dict:
         "unclassified_top": unclassified,
         "top_uk_artists": uk.groupby("artist_name").size().sort_values(ascending=False).head(12).to_dict(),
         "top_international_artists": intl.groupby("artist_name").size().sort_values(ascending=False).head(12).to_dict(),
-        "countries": (classified.groupby("classification").size().to_dict()),
+        "countries": (ex.groupby("classification").size().to_dict()),
         "top_countries": (classified[classified["classification"].eq("International")]
                           .merge(mapping[["artist", "country"]], left_on="artist_name",
                                  right_on="artist", how="left")["country"]
