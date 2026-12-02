@@ -13,7 +13,7 @@ British.
 | --- | --- |
 | `reports/UK Top 50 Playlist - Research Paper.docx` | Research paper: validation, six analytical sections, five figures, UK–US context, recommendations |
 | `reports/UK Top 50 Playlist - Executive Summary.docx` | One-page summary for government stakeholders |
-| `app/streamlit_app.py` | Streamlit dashboard — midnight purple/indigo theme, ring KPI cards, five modules built from different chart families |
+| `app/streamlit_app.py` | Streamlit dashboard — midnight purple/indigo theme, ring KPI cards, six modules built from different chart families |
 | `reports/figures/` | The paper's figures as PNG |
 
 ## Contents

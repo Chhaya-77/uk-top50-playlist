@@ -2,9 +2,6 @@
 Builds reports/UK Top 50 Dashboard - Preview.pdf from screenshots of the
 running app (one per tab). Screenshots come from a 1500px-wide browser at
 2x scale; pass their paths in the order of the tabs.
-
-Usage:
-    python scripts/make_preview.py dominance.png collab.png explicit.png album.png duration.png
 """
 import sys
 from pathlib import Path
@@ -14,8 +11,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "UK Top 50 Dashboard - Preview.pdf"
-
-MARGIN = 60
 
 TITLES = [
     ("1. Artist Dominance",
@@ -34,11 +29,12 @@ TITLES = [
      "Violin per rank band, duration against popularity scatter, and short-form vs "
      "long-form split."),
     ("6. Data Quality & Methodology",
-     "Validation audit cards, documented rules (VR-01–VR-06), origin coverage chart, "
+     "Validation audit cards, documented rules (VR-01 to VR-06), origin coverage chart, "
      "and exact calculation formulas."),
 ]
 
-def font(size, bold=False):
+
+def get_font(size: int, bold: bool = False):
     candidates = (
         ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
          "C:/Windows/Fonts/segoeuib.ttf",
@@ -54,60 +50,54 @@ def font(size, bold=False):
     return ImageFont.load_default()
 
 
-def wrap(draw, text, f, width):
-    lines, line = [], ""
-    for word in text.split():
-        trial = (line + " " + word).strip()
-        if draw.textlength(trial, font=f) > width:
-            lines.append(line)
-            line = word
-        else:
-            line = trial
-    if line:
-        lines.append(line)
-    return lines
-
-
-def cover(width):
-    page = Image.new("RGB", (width, 1300), "white")
+def cover(width: int) -> Image.Image:
+    s = width / 1500.0
+    margin = int(60 * s)
+    height = int(1300 * s)
+    page = Image.new("RGB", (width, height), "white")
     d = ImageDraw.Draw(page)
-    d.rectangle([0, 0, width, 300], fill="#6D4AFF")
-    d.text((MARGIN, 80), "UK Top 50 Playlist", font=font(62, True), fill="white")
-    d.text((MARGIN, 168), "Streamlit dashboard — preview", font=font(34), fill="#E9E3FF")
-    y = 390
+    d.rectangle([0, 0, width, int(310 * s)], fill="#6D4AFF")
+    d.text((margin, int(80 * s)), "UK Top 50 Playlist", font=get_font(int(64 * s), True), fill="white")
+    d.text((margin, int(172 * s)), "Streamlit dashboard — preview (all 6 modules)", font=get_font(int(34 * s)), fill="#E9E3FF")
+    y = int(400 * s)
     for line in [
         "Market Structure, Artist Diversity & Content Localization",
-        "Atlantic Recording Corporation · 18 May 2024 – 27 November 2025", "",
-        "Midnight purple theme, six ring KPI cards, six modules and four filters.",
-        "Every screenshot is the running app, captured tab by tab.", "",
-        "To run it yourself:",
+        "Atlantic Recording Corporation · 18 May 2024 – 27 November 2025",
+        "",
+        "Midnight purple theme, six ring KPI cards, six analytical modules, and four filters.",
+        "Every screenshot below is captured live from the running app, tab by tab.",
+        "",
+        "To run locally:",
         "     python -m pip install -r requirements.txt",
-        "     streamlit run app/streamlit_app.py", "",
-        "then open http://localhost:8501",
+        "     streamlit run app/streamlit_app.py",
+        "",
+        "Live URL: https://uk-top50-playlist-project.streamlit.app",
     ]:
-        d.text((MARGIN, y), line, font=font(23), fill="#222")
-        y += 50
+        d.text((margin, y), line, font=get_font(int(26 * s)), fill="#222")
+        y += int(56 * s)
     return page
 
 
 def trim_blank(img: Image.Image) -> Image.Image:
-    """Drop the empty background below the last piece of content."""
+    """Drop excess empty background below the last piece of content."""
     arr = np.asarray(img.convert("RGB")).astype(int)
     rows = np.where(arr.std(axis=(1, 2)) > 3)[0]
     if len(rows) == 0:
         return img
-    bottom = min(img.height, rows[-1] + 40)
+    bottom = min(img.height, rows[-1] + 50)
     return img.crop((0, 0, img.width, bottom))
 
 
-def tab_page(image_path, index, width):
+def tab_page(image_path: str, index: int, width: int) -> Image.Image:
+    s = width / 1500.0
+    margin = int(60 * s)
     img = trim_blank(Image.open(image_path))
-    band = 132
+    band = int(145 * s)
     page = Image.new("RGB", (width, img.height + band), "white")
     d = ImageDraw.Draw(page)
     title, caption = TITLES[index]
-    d.text((MARGIN, 34), title, font=font(40, True), fill="#111")
-    d.text((MARGIN, 84), caption, font=font(19), fill="#555")
+    d.text((margin, int(30 * s)), title, font=get_font(int(40 * s), True), fill="#111")
+    d.text((margin, int(86 * s)), caption, font=get_font(int(21 * s)), fill="#444")
     page.paste(img, (0, band))
     return page
 

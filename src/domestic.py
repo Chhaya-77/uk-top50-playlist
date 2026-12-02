@@ -75,8 +75,8 @@ def analyse() -> dict:
                     .head(25).to_dict())
 
     return {
-        "source": "artist origin mapping supplied by the research pass (363 artists, "
-                  "high/medium confidence); the playlist itself carries no country field",
+        "source": "artist origin mapping supplied in data/artist_countries.csv (368 entries, "
+                  "99.81% credit coverage); the playlist itself carries no country field",
         "mapping_artists": int(len(mapping)),
         "classified_appearances_pct": round(float(ex["classified"].mean() * 100), 2),
         "uk_appearances": int(len(uk)),

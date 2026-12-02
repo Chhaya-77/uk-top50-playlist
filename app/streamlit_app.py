@@ -1095,7 +1095,7 @@ with tab6:
                 ))
                 fig_audit.update_layout(
                     yaxis=dict(autorange="reversed", title=""),
-                    xaxis=dict(title="Artist-date credits", range=[0, orig_audit["Credits"].max() * 1.28]),
+                    xaxis=dict(title="Artist-date credits", range=[0, orig_audit["Credits"].max() * 1.48]),
                 )
                 st.plotly_chart(style_fig(fig_audit, 290, showlegend=False), width="stretch")
 
