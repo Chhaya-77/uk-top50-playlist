@@ -167,9 +167,35 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: 6px 10px 2px 10
   padding: 10px 12px;
   font-size: .78rem;
   color: #D6D1F0;
-  line-height: 1.45;
+  line-height: 1.48;
 }
-.exec-item b { color: #FFFFFF; display: block; margin-bottom: 3px; font-size: .80rem; }
+.exec-item .eh { color: #FFFFFF; font-weight: 700; display: block; margin-bottom: 4px; font-size: .81rem; }
+.exec-item b { color: #FFFFFF; font-weight: 600; display: inline; }
+.origin-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+.origin-pill {
+  background: rgba(13, 8, 24, 0.65);
+  border: 1px solid rgba(167,139,250,.18);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: .74rem;
+  color: #D6D1F0;
+  line-height: 1.3;
+}
+.origin-pill .op-lbl { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #F5F3FF; }
+.origin-pill .op-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.origin-pill .op-val { font-size: .95rem; font-weight: 700; color: #FFFFFF; margin-top: 2px; }
+.origin-pill .op-sub { font-size: .68rem; color: #B8B2D8; }
+div[data-testid="stExpander"] {
+  background: linear-gradient(145deg, rgba(34,24,64,.92) 0%, rgba(20,13,38,.94) 100%) !important;
+  border: 1px solid rgba(167,139,250,.24) !important;
+  border-radius: 16px !important;
+}
+div[data-testid="stExpander"] summary { color: #F5F3FF !important; font-weight: 600 !important; }
 .insight-box {
   margin: 10px 0 6px 0;
   padding: 11px 14px;
@@ -456,29 +482,29 @@ top10_exp = df.loc[df["rank_group"].eq("Top 10"), "is_explicit"].mean() * 100 if
 rest_exp = df.loc[df["rank_group"].eq("11-50"), "is_explicit"].mean() * 100 if (df["rank_group"] == "11-50").any() else 0.0
 top10_single = df.loc[df["rank_group"].eq("Top 10"), "album_type"].eq("Single").mean() * 100 if (df["rank_group"] == "Top 10").any() else 0.0
 
-st.markdown(f"""
-<div class="exec-box">
-  <div class="exec-title">Executive Summary · Decision-Ready Findings (Active Slice)</div>
-  <div class="exec-grid">
-    <div class="exec-item">
-      <b>1. Competitive Market Structure</b>
-      HHI is <b>{kpis['Artist Concentration Index']:.1f}</b> (&lt;1,500 threshold), with <b>{kpis['Unique Artist Count']}</b> active acts led by <b>{top_act_name}</b> ({top_act_cnt:,} credits). Diversification outperforms single-act concentration.
-    </div>
-    <div class="exec-item">
-      <b>2. UK Domestic Footprint ({uk_credit_pct:.1f}%)</b>
-      Across the full window, UK acts hold 33.9% of classified credits—but monthly UK share fell from <b>43.5%</b> (May 2024) to <b>19.6%</b> (Nov 2025). Prioritize domestic A&amp;R in Dance &amp; UK Rap.
-    </div>
-    <div class="exec-item">
-      <b>3. Broadcast Watershed Inversion</b>
-      Explicit tracks represent <b>{kpis['Explicit Content Share']*100:.1f}%</b> overall (<b>{top10_exp:.1f}%</b> in Top 10 vs <b>{rest_exp:.1f}%</b> in 11–50). Clean edits remain vital for daytime BBC Radio 1 &amp; catalog longevity.
-    </div>
-    <div class="exec-item">
-      <b>4. Format &amp; Collab Levers</b>
-      Singles take <b>{top10_single:.1f}%</b> of Top 10 slots while collaborations account for <b>{kpis['Collaboration Ratio']*100:.1f}%</b> of entries (peaking in ranks 11–20), acting as a breakout launchpad.
-    </div>
-  </div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+with st.expander("Executive Summary · Decision-Ready Findings (Click to Expand)", expanded=False):
+    exec_html = (
+        "<div class='exec-grid'>"
+        "<div class='exec-item'>"
+        "<span class='eh'>1. Competitive Market Structure</span>"
+        f"HHI is <b>{kpis['Artist Concentration Index']:.1f}</b> (&lt;1,500 threshold), with <b>{kpis['Unique Artist Count']}</b> active acts led by <b>{top_act_name}</b> ({top_act_cnt:,} credits). Diversification outperforms single-act concentration."
+        "</div>"
+        "<div class='exec-item'>"
+        f"<span class='eh'>2. UK Domestic Footprint ({uk_credit_pct:.1f}%)</span>"
+        "Across the full window, UK acts hold 33.9% of classified credits—but monthly UK share fell from <b>43.5%</b> (May 2024) to <b>19.6%</b> (Nov 2025). Prioritize domestic A&amp;R in Dance &amp; UK Rap."
+        "</div>"
+        "<div class='exec-item'>"
+        "<span class='eh'>3. Broadcast Watershed Inversion</span>"
+        f"Explicit tracks represent <b>{kpis['Explicit Content Share']*100:.1f}%</b> overall (<b>{top10_exp:.1f}%</b> in Top 10 vs <b>{rest_exp:.1f}%</b> in 11–50). Clean edits remain vital for daytime BBC Radio 1 &amp; catalog longevity."
+        "</div>"
+        "<div class='exec-item'>"
+        "<span class='eh'>4. Format &amp; Collab Levers</span>"
+        f"Singles take <b>{top10_single:.1f}%</b> of Top 10 slots while collaborations account for <b>{kpis['Collaboration Ratio']*100:.1f}%</b> of entries (peaking in ranks 11–20), acting as a breakout launchpad."
+        "</div>"
+        "</div>"
+    )
+    st.markdown(exec_html, unsafe_allow_html=True)
 
 st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
@@ -553,17 +579,43 @@ with tab1:
             with c1:
                 shares = (tagged["origin"].value_counts(normalize=True).mul(100)
                           .rename_axis("origin").reset_index(name="share"))
+                counts_map = tagged["origin"].value_counts().to_dict()
+                share_map = dict(zip(shares["origin"], shares["share"]))
                 fig = go.Figure(go.Pie(
-                    labels=shares["origin"], values=shares["share"], hole=0.68,
+                    labels=shares["origin"], values=shares["share"], hole=0.64,
                     marker=dict(colors=[COLORS.get(o, MUTED) for o in shares["origin"]],
                                 line=dict(color="#0D0818", width=3)),
                     textinfo="none",
                     hovertemplate="%{label}: %{value:.1f}%<extra></extra>"))
                 fig.update_layout(annotations=[dict(
-                    text=f"<b>{shares.loc[shares.origin == 'UK', 'share'].sum():.0f}%</b>"
-                         "<br><span style='font-size:11px;color:#D0CBE8'>UK</span>",
-                    showarrow=False, font=dict(size=24, color="#FFFFFF"))])
-                st.plotly_chart(style_fig(fig, 260, showlegend=False), width="stretch")
+                    text=f"<b>{len(tagged):,}</b>"
+                         "<br><span style='font-size:10px;color:#D0CBE8'>credits</span>",
+                    showarrow=False, font=dict(size=18, color="#FFFFFF"))])
+                st.plotly_chart(style_fig(fig, 195, showlegend=False), width="stretch")
+
+                uk_cnt = int(counts_map.get("UK", 0))
+                intl_cnt = int(counts_map.get("International", 0))
+                unk_cnt = int(counts_map.get("Unknown", 0))
+                uk_s = share_map.get("UK", 0.0)
+                intl_s = share_map.get("International", 0.0)
+                unk_s = share_map.get("Unknown", 0.0)
+                unk_note = (
+                    f"<div style='margin-top:6px;font-size:.70rem;color:#B8B2D8;text-align:center;'>"
+                    f"<span style='color:{MUTED};'>●</span> Unknown / Collective: <b>{unk_s:.1f}%</b> ({unk_cnt:,})</div>"
+                ) if unk_cnt > 0 else ""
+                st.markdown(
+                    f"<div class='origin-boxes'>"
+                    f"<div class='origin-pill' style='border-left:3px solid {VIOLET};'>"
+                    f"<div class='op-lbl'><span class='op-dot' style='background:{VIOLET};'></span>UK Domestic</div>"
+                    f"<div class='op-val'>{uk_s:.1f}%</div>"
+                    f"<div class='op-sub'>{uk_cnt:,} credits</div></div>"
+                    f"<div class='origin-pill' style='border-left:3px solid {CYAN};'>"
+                    f"<div class='op-lbl'><span class='op-dot' style='background:{CYAN};'></span>International</div>"
+                    f"<div class='op-val'>{intl_s:.1f}%</div>"
+                    f"<div class='op-sub'>{intl_cnt:,} credits</div></div>"
+                    f"</div>{unk_note}",
+                    unsafe_allow_html=True,
+                )
             with c2:
                 daily_origin = (tagged.assign(is_uk=tagged["origin"].eq("UK"))
                                 .groupby("date")["is_uk"].mean().mul(100)
@@ -1015,10 +1067,10 @@ with tab6:
                 "Clear definitions preventing double-counting ambiguity across KPIs and charts.")
         method_html = (
             "<div class='exec-grid' style='margin-bottom:8px;'>"
-            f"<div class='exec-item'><b>Chart Entries ({len(entries_all):,})</b>One song at one rank on one day (555 days × 50 slots). Repeated hits count once per day charted.</div>"
-            f"<div class='exec-item'><b>Artist Credits ({len(credits_all):,})</b>Entries exploded on <code>&amp;</code> so every credited collaborator gets 1 appearance credit per day charted ({len(credits_all)/len(entries_all):.2f} avg acts/track).</div>"
-            f"<div class='exec-item'><b>Unique Acts ({len(artist_options)}) &amp; Songs ({entries_all['song'].nunique()})</b>Distinct recording acts and distinct song titles across the entire 555-day observation period.</div>"
-            "<div class='exec-item'><b>Core KPI Formulas</b>HHI = &Sigma;(s<sub>i</sub>&sup2;) &times; 10,000 &bull; Collab = entries with &ge;2 acts &bull; Variety = distinct songs &divide; entries.</div>"
+            f"<div class='exec-item'><span class='eh'>Chart Entries ({len(entries_all):,})</span>One song at one rank on one day (555 days × 50 slots). Repeated hits count once per day charted.</div>"
+            f"<div class='exec-item'><span class='eh'>Artist Credits ({len(credits_all):,})</span>Entries exploded on <code>&amp;</code> so every credited collaborator gets 1 appearance credit per day charted ({len(credits_all)/len(entries_all):.2f} avg acts/track).</div>"
+            f"<div class='exec-item'><span class='eh'>Unique Acts ({len(artist_options)}) &amp; Songs ({entries_all['song'].nunique()})</span>Distinct recording acts and distinct song titles across the entire 555-day observation period.</div>"
+            "<div class='exec-item'><span class='eh'>Core KPI Formulas</span>HHI = &Sigma;(s<sub>i</sub>&sup2;) &times; 10,000 &bull; Collab = entries with &ge;2 acts &bull; Variety = distinct songs &divide; entries.</div>"
             "</div>"
         )
         st.markdown(method_html, unsafe_allow_html=True)
