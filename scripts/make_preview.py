@@ -19,26 +19,39 @@ MARGIN = 60
 
 TITLES = [
     ("1. Artist Dominance",
-     "Lollipop leaderboard, a treemap of chart territory, the daily artist count "
-     "and the UK vs international split — including the fall in UK share."),
+     "Lollipop leaderboard, treemap of chart territory, daily artist count, "
+     "and UK vs international split with clear origin breakdown cards."),
     ("2. Collaboration Network",
-     "Solo vs collaboration donut, a circular map of who features with whom, and "
-     "the adjacency heatmap behind it."),
+     "Solo vs collaboration donut, rank-band breakout bar, 2D collaboration ring, "
+     "and adjacency heatmap behind it."),
     ("3. Explicit vs Clean",
-     "Monthly share with the overall line, every entry as a dot by rank band, and "
-     "the explicit share per band."),
+     "Monthly share with overall reference line, entry dot strip by rank band, and "
+     "explicit penetration per band."),
     ("4. Album Type",
-     "Sunburst of label and release size, singles vs albums by rank band, and which "
-     "release size reaches which ranks."),
+     "Ordered grouped horizontal bars by release size, singles vs albums by rank band, "
+     "and release-size rank heatmap."),
     ("5. Track Duration",
-     "Violin per rank band, duration against popularity, and the short-form vs "
+     "Violin per rank band, duration against popularity scatter, and short-form vs "
      "long-form split."),
+    ("6. Data Quality & Methodology",
+     "Validation audit cards, documented rules (VR-01–VR-06), origin coverage chart, "
+     "and exact calculation formulas."),
 ]
 
 def font(size, bold=False):
-    path = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold
-            else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-    return ImageFont.truetype(path, size)
+    candidates = (
+        ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+         "C:/Windows/Fonts/segoeuib.ttf",
+         "C:/Windows/Fonts/arialbd.ttf"]
+        if bold else
+        ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+         "C:/Windows/Fonts/segoeui.ttf",
+         "C:/Windows/Fonts/arial.ttf"]
+    )
+    for path in candidates:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
 
 
 def wrap(draw, text, f, width):
@@ -65,7 +78,7 @@ def cover(width):
     for line in [
         "Market Structure, Artist Diversity & Content Localization",
         "Atlantic Recording Corporation · 18 May 2024 – 27 November 2025", "",
-        "Midnight purple theme, six ring KPI cards, five modules and four filters.",
+        "Midnight purple theme, six ring KPI cards, six modules and four filters.",
         "Every screenshot is the running app, captured tab by tab.", "",
         "To run it yourself:",
         "     python -m pip install -r requirements.txt",
