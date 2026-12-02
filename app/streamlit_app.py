@@ -732,89 +732,43 @@ with tab2:
                     graph.add_edge(a, b, weight=1)
 
         with st.container(border=True):
-            c_hdr, c_tog = st.columns([3, 1.4])
-            with c_hdr:
-                section("The collaboration graph",
-                        "Nodes are acts, links are shared entries; switch between 2D Ring and rotatable 3D Orbit.")
-            with c_tog:
-                net_view = st.radio("Network View", ["2D Ring", "3D Orbit"], horizontal=True,
-                                    label_visibility="collapsed", key="net_view_mode")
+            section("The collaboration graph",
+                    "Nodes are acts, links are shared entries; size follows appearances. Hover to read a pairing.")
             if graph.number_of_edges():
                 deg = dict(graph.degree(weight="weight"))
                 keep = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1],
                                              reverse=True)[:16]]
+                ring = np.linspace(np.pi / 2, np.pi / 2 + 2 * np.pi, len(keep) + 1)[:-1]
+                pos = {a: (np.cos(t), np.sin(t)) for a, t in zip(keep, ring)}
                 pairs = [(u, v, d["weight"]) for u, v, d in graph.edges(data=True)
-                         if u in keep and v in keep]
+                         if u in pos and v in pos]
                 max_w = max((w for _, _, w in pairs), default=1)
 
-                if net_view == "3D Orbit":
-                    sub_g = graph.subgraph(keep)
-                    pos3 = nx.spring_layout(sub_g, dim=3, seed=42, weight="weight")
-                    ex, ey, ez = [], [], []
-                    for u, v, _ in pairs:
-                        ex += [pos3[u][0], pos3[v][0], None]
-                        ey += [pos3[u][1], pos3[v][1], None]
-                        ez += [pos3[u][2], pos3[v][2], None]
-                    fig = go.Figure()
-                    fig.add_trace(go.Scatter3d(
-                        x=ex, y=ey, z=ez, mode="lines",
-                        line=dict(color="rgba(34,211,238,0.42)", width=2.5),
-                        hoverinfo="skip", showlegend=False))
-                    node_sizes = [max(9, min(22, 8 + 14 * deg[a] / max(deg[keep[0]], 1))) for a in keep]
-                    fig.add_trace(go.Scatter3d(
-                        x=[pos3[a][0] for a in keep],
-                        y=[pos3[a][1] for a in keep],
-                        z=[pos3[a][2] for a in keep],
-                        mode="markers+text",
-                        text=keep,
-                        textposition="top center",
-                        textfont=dict(size=10, color="#EDE9FE"),
-                        marker=dict(size=node_sizes, color=[deg[a] for a in keep],
-                                    colorscale=[[0, INDIGO], [0.5, VIOLET], [1, PINK]],
-                                    line=dict(color="#0D0818", width=1.5), opacity=0.95),
-                        customdata=[deg[a] for a in keep],
-                        hovertemplate="<b>%{text}</b><br>%{customdata:,} linked entries<extra></extra>",
-                        showlegend=False))
-                    fig.update_layout(
-                        height=430,
-                        margin=dict(l=0, r=0, t=8, b=8),
-                        paper_bgcolor="rgba(0,0,0,0)",
-                        font=dict(family="Inter, sans-serif", color="#E2DDF8"),
-                        scene=dict(
-                            bgcolor="rgba(0,0,0,0)",
-                            xaxis=dict(visible=False), yaxis=dict(visible=False), zaxis=dict(visible=False),
-                            camera=dict(eye=dict(x=1.45, y=1.45, z=1.15)),
-                        ),
-                    )
-                    st.plotly_chart(fig, width="stretch")
-                else:
-                    ring = np.linspace(np.pi / 2, np.pi / 2 + 2 * np.pi, len(keep) + 1)[:-1]
-                    pos = {a: (np.cos(t), np.sin(t)) for a, t in zip(keep, ring)}
-                    fig = go.Figure()
-                    for u, v, w in pairs:
-                        fig.add_trace(go.Scatter(
-                            x=[pos[u][0], pos[v][0], None], y=[pos[u][1], pos[v][1], None],
-                            mode="lines", hoverinfo="skip", showlegend=False,
-                            line=dict(color=rgba(CYAN, 0.10 + 0.45 * w / max_w),
-                                      width=0.8 + 4.5 * w / max_w)))
+                fig = go.Figure()
+                for u, v, w in pairs:
                     fig.add_trace(go.Scatter(
-                        x=[pos[a][0] for a in keep], y=[pos[a][1] for a in keep],
-                        mode="markers", showlegend=False, hoverinfo="skip",
-                        marker=dict(size=13, color=VIOLET,
-                                    line=dict(color="#0D0818", width=2))))
-                    for a in keep:
-                        x, y = pos[a]
-                        fig.add_trace(go.Scatter(
-                            x=[x * 1.13], y=[y * 1.13], mode="text", text=[a],
-                            textposition="middle right" if x >= 0 else "middle left",
-                            textfont=dict(size=10.5, color="#C9C4E4"), showlegend=False,
-                            hovertemplate=f"<b>{a}</b><br>{deg[a]} linked entries<extra></extra>"))
-                    fig.update_xaxes(visible=False, range=[-1.42, 1.42])
-                    fig.update_yaxes(visible=False, range=[-1.30, 1.30], scaleanchor="x",
-                                     scaleratio=1)
-                    fig.update_layout(hovermode="closest",
-                                      margin=dict(l=8, r=8, t=8, b=8))
-                    st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
+                        x=[pos[u][0], pos[v][0], None], y=[pos[u][1], pos[v][1], None],
+                        mode="lines", hoverinfo="skip", showlegend=False,
+                        line=dict(color=rgba(CYAN, 0.10 + 0.45 * w / max_w),
+                                  width=0.8 + 4.5 * w / max_w)))
+                fig.add_trace(go.Scatter(
+                    x=[pos[a][0] for a in keep], y=[pos[a][1] for a in keep],
+                    mode="markers", showlegend=False, hoverinfo="skip",
+                    marker=dict(size=13, color=VIOLET,
+                                line=dict(color="#0D0818", width=2))))
+                for a in keep:
+                    x, y = pos[a]
+                    fig.add_trace(go.Scatter(
+                        x=[x * 1.13], y=[y * 1.13], mode="text", text=[a],
+                        textposition="middle right" if x >= 0 else "middle left",
+                        textfont=dict(size=10.5, color="#C9C4E4"), showlegend=False,
+                        hovertemplate=f"<b>{a}</b><br>{deg[a]} linked entries<extra></extra>"))
+                fig.update_xaxes(visible=False, range=[-1.42, 1.42])
+                fig.update_yaxes(visible=False, range=[-1.30, 1.30], scaleanchor="x",
+                                 scaleratio=1)
+                fig.update_layout(hovermode="closest",
+                                  margin=dict(l=8, r=8, t=8, b=8))
+                st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
             else:
                 st.info("No collaborative tracks match the current filter selection.")
 
@@ -1020,59 +974,24 @@ with tab5:
 
     with right:
         with st.container(border=True):
-            d_hdr, d_tog = st.columns([3, 1.5])
-            with d_hdr:
-                section("Duration against popularity",
-                        "One dot per entry; switch between 2D Scatter and 3D Matrix (Duration × Rank × Popularity).")
-            with d_tog:
-                dur_view = st.radio("Duration View", ["2D Scatter", "3D Matrix"], horizontal=True,
-                                    label_visibility="collapsed", key="dur_view_mode")
+            section("Duration against popularity",
+                    "One dot per entry; colour marks explicit content.")
             pop_df = df.dropna(subset=["popularity"])
             if len(pop_df):
                 sample = pop_df.sample(min(len(pop_df), 5000), random_state=5)
-                sample_lbl = sample["is_explicit"].map({True: "Explicit", False: "Clean"})
-                if dur_view == "3D Matrix":
-                    fig = px.scatter_3d(
-                        sample,
-                        x="duration_min",
-                        y="position",
-                        z="popularity",
-                        color=sample_lbl,
-                        color_discrete_map={"Explicit": PINK, "Clean": CYAN},
-                        opacity=0.65,
-                        hover_data={"song": True, "artist": True, "duration_min": ":.2f", "position": True, "popularity": True},
-                    )
-                    fig.update_traces(marker=dict(size=3.2, line=dict(width=0)))
-                    fig.update_layout(
-                        height=380,
-                        margin=dict(l=0, r=0, t=8, b=8),
-                        paper_bgcolor="rgba(0,0,0,0)",
-                        font=dict(family="Inter, sans-serif", color="#E2DDF8", size=11),
-                        legend=dict(orientation="h", yanchor="top", y=1.02, x=0.02, title_text="",
-                                    bgcolor="rgba(13,8,24,.6)", font=dict(color="#EDE9FE")),
-                        scene=dict(
-                            bgcolor="rgba(0,0,0,0)",
-                            xaxis=dict(title="Duration (min)", gridcolor=GRID, backgroundcolor="rgba(0,0,0,0)", color="#D6D1F0"),
-                            yaxis=dict(title="Rank (1–50)", gridcolor=GRID, backgroundcolor="rgba(0,0,0,0)", color="#D6D1F0", autorange="reversed"),
-                            zaxis=dict(title="Popularity", gridcolor=GRID, backgroundcolor="rgba(0,0,0,0)", color="#D6D1F0"),
-                            camera=dict(eye=dict(x=1.5, y=1.5, z=1.1)),
-                        ),
-                    )
-                    st.plotly_chart(fig, width="stretch")
-                else:
-                    fig = px.scatter(sample, x="duration_min", y="popularity",
-                                     color=sample_lbl,
-                                     color_discrete_map={"Explicit": PINK, "Clean": CYAN},
-                                     opacity=0.45)
-                    fig.update_traces(marker=dict(size=5, line=dict(width=0)))
-                    fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
-                    fig.update_yaxes(title="Popularity score")
-                    fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
-                                                  title_text="",
-                                                  bgcolor="rgba(13,8,24,.55)",
-                                                  bordercolor="rgba(167,139,250,.25)",
-                                                  borderwidth=1))
-                    st.plotly_chart(style_fig(fig, 380), width="stretch")
+                fig = px.scatter(sample, x="duration_min", y="popularity",
+                                 color=sample["is_explicit"].map({True: "Explicit", False: "Clean"}),
+                                 color_discrete_map={"Explicit": PINK, "Clean": CYAN},
+                                 opacity=0.45)
+                fig.update_traces(marker=dict(size=5, line=dict(width=0)))
+                fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
+                fig.update_yaxes(title="Popularity score")
+                fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
+                                              title_text="",
+                                              bgcolor="rgba(13,8,24,.55)",
+                                              bordercolor="rgba(167,139,250,.25)",
+                                              borderwidth=1))
+                st.plotly_chart(style_fig(fig, 380), width="stretch")
             else:
                 st.info("No popularity data available for the active filter selection.")
 
