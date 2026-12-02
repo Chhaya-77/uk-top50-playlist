@@ -657,7 +657,7 @@ with tab1:
                                 .reset_index(name="uk"))
                 fig = gradient_area(daily_origin["date"], daily_origin["uk"], CYAN)
                 fig.update_yaxes(title="UK share of appearances (%)")
-                st.plotly_chart(style_fig(fig, 260, showlegend=False), width="stretch")
+                st.plotly_chart(style_fig(fig, 310, showlegend=False), width="stretch")
             with c3:
                 uk_top = (tagged[tagged["origin"].eq("UK")].groupby("artist_name").size()
                           .sort_values(ascending=False).head(7))
@@ -677,7 +677,9 @@ with tab1:
                                              showticklabels=False, zeroline=True,
                                              zerolinecolor="rgba(167,139,250,.35)"),
                                   yaxis=dict(title=""))
-                st.plotly_chart(style_fig(fig, 260), width="stretch")
+                fig = style_fig(fig, 310)
+                fig.update_yaxes(dtick=1, tickfont=dict(color="#E2DDF8", size=10.5))
+                st.plotly_chart(fig, width="stretch")
 
             uk_pct_cur = shares.loc[shares["origin"] == "UK", "share"].sum()
             unk_cnt_cur = int(tagged["origin"].eq("Unknown").sum())
