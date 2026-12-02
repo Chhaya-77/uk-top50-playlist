@@ -89,12 +89,24 @@ section[data-testid="stSidebar"] h3 {
 section[data-testid="stSidebar"] label { color: #E2DDF8 !important; }
 
 
-/* ---------- cards ---------- */
+/* ---------- cards (3D layered glass elevation) ---------- */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-  background: linear-gradient(165deg, rgba(30,22,56,.94) 0%, rgba(21,14,40,.94) 100%);
-  border: 1px solid rgba(167,139,250,.20);
+  background: linear-gradient(165deg, rgba(34,24,64,.95) 0%, rgba(19,13,38,.96) 100%);
+  border: 1px solid rgba(167,139,250,.22);
   border-radius: 20px;
-  box-shadow: 0 18px 40px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+  box-shadow:
+    0 22px 44px -22px rgba(0,0,0,.92),
+    0 0 24px -14px rgba(167,139,250,.22),
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -2px 0 rgba(0,0,0,.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+  border-color: rgba(167,139,250,.36);
+  box-shadow:
+    0 26px 50px -20px rgba(0,0,0,.95),
+    0 0 30px -12px rgba(34,211,238,.20),
+    inset 0 1px 0 rgba(255,255,255,.14);
 }
 div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: 6px 10px 2px 10px; }
 
@@ -108,13 +120,14 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: 6px 10px 2px 10
 .hero p { margin:.45rem 0 0; color:#D0CBE8; font-size:.92rem; }
 .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
 .chip {
-  font-size:.76rem; letter-spacing:.03em; color:#E2DDF8; padding:7px 12px;
-  border-radius:999px; background:rgba(167,139,250,.15);
-  border:1px solid rgba(167,139,250,.28); white-space:nowrap;
+  font-size:.76rem; letter-spacing:.03em; color:#E2DDF8; padding:7px 13px;
+  border-radius:999px; background:linear-gradient(145deg, rgba(167,139,250,.20), rgba(129,140,248,.10));
+  border:1px solid rgba(167,139,250,.32); white-space:nowrap;
+  box-shadow: 0 8px 16px -8px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.14);
 }
 .chip b { color:#FFFFFF; font-weight:600; }
 
-/* ---------- KPI cards & responsive grid ---------- */
+/* ---------- KPI cards & responsive 3D grid ---------- */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -124,23 +137,38 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div { padding: 6px 10px 2px 10
 }
 .kpi {
   position:relative; padding:16px 16px 14px; border-radius:20px;
-  background: linear-gradient(150deg, rgba(36,26,66,.96) 0%, rgba(22,15,42,.96) 100%);
-  border:1px solid rgba(167,139,250,.22);
-  box-shadow: 0 20px 45px -32px #000, inset 0 1px 0 rgba(255,255,255,.06);
+  background: linear-gradient(150deg, rgba(40,28,74,.96) 0%, rgba(21,14,42,.98) 100%);
+  border:1px solid rgba(167,139,250,.26);
+  box-shadow:
+    0 20px 38px -20px rgba(0,0,0,.92),
+    0 0 22px -12px rgba(167,139,250,.25),
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -3px 0 rgba(0,0,0,.35);
   min-height: 142px; height: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
   display:flex; flex-direction:column; justify-content:space-between;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.kpi:hover {
+  transform: perspective(900px) translateY(-4px) rotateX(1.5deg);
+  border-color: rgba(34,211,238,.45);
+  box-shadow:
+    0 26px 46px -18px rgba(0,0,0,.96),
+    0 0 28px -10px rgba(34,211,238,.28),
+    inset 0 1px 0 rgba(255,255,255,.18);
 }
 .kpi .label { font-size:.79rem; color:#D6D1F0; font-weight:600; letter-spacing:.02em; line-height:1.3; }
 .kpi .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0; }
-.kpi .val { font-size:clamp(1.35rem, 1.75vw, 1.72rem); font-weight:700; color:#FFFFFF; letter-spacing:-.02em; white-space:nowrap; }
+.kpi .val { font-size:clamp(1.35rem, 1.75vw, 1.72rem); font-weight:700; color:#FFFFFF; letter-spacing:-.02em; white-space:nowrap; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
 .kpi .note { font-size:.71rem; color:#B8B2D8; line-height:1.38; }
 .ring {
   width:50px; height:50px; border-radius:50%; flex:0 0 50px;
   display:grid; place-items:center; position:relative;
+  box-shadow: 0 8px 16px rgba(0,0,0,.65), inset 0 2px 4px rgba(255,255,255,.18);
 }
 .ring::after {
   content:""; position:absolute; inset:6px; border-radius:50%;
-  background: #17102B;
+  background: radial-gradient(circle at 35% 30%, #241845, #140D26);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.85);
 }
 .ring span { position:relative; z-index:1; font-size:.63rem; font-weight:700; color:#EDE9FE; }
 
@@ -273,16 +301,23 @@ div[data-testid="stExpander"] summary { color: #F5F3FF !important; font-weight: 
 .sec h3 { margin:0; font-size:1.02rem; color:#F5F3FF; font-weight:600; letter-spacing:-.01em; }
 .sec p { margin:.25rem 0 0; font-size:.80rem; color:#B8B2D8; }
 
-/* ---------- tabs ---------- */
+/* ---------- tabs (3D raised pill navigation) ---------- */
 button[data-baseweb="tab"] {
-  background: transparent !important; border-radius: 999px !important;
+  background: rgba(255,255,255,.02) !important; border-radius: 999px !important;
   padding: 8px 18px !important; color:#D0CBE8 !important; font-weight:500 !important;
-  border:1px solid transparent !important;
+  border:1px solid rgba(167,139,250,.10) !important;
+  transition: all 0.2s ease !important;
+}
+button[data-baseweb="tab"]:hover {
+  color:#FFFFFF !important;
+  background: rgba(167,139,250,.10) !important;
+  transform: translateY(-1px);
 }
 button[data-baseweb="tab"][aria-selected="true"] {
   color:#FFFFFF !important;
-  background: rgba(167,139,250,.18) !important;
-  border:1px solid rgba(167,139,250,.45) !important;
+  background: linear-gradient(145deg, rgba(167,139,250,.28), rgba(129,140,248,.16)) !important;
+  border:1px solid rgba(167,139,250,.50) !important;
+  box-shadow: 0 8px 20px -6px rgba(167,139,250,.40), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
 div[data-baseweb="tab-list"] { gap: 8px; background: transparent; border-bottom: none; }
 div[data-baseweb="tab-highlight"] { background-color: transparent !important; }
@@ -697,43 +732,89 @@ with tab2:
                     graph.add_edge(a, b, weight=1)
 
         with st.container(border=True):
-            section("The collaboration graph",
-                    "Nodes are acts, links are shared entries; size follows appearances. Hover to read a pairing.")
+            c_hdr, c_tog = st.columns([3, 1.4])
+            with c_hdr:
+                section("The collaboration graph",
+                        "Nodes are acts, links are shared entries; switch between 2D Ring and rotatable 3D Orbit.")
+            with c_tog:
+                net_view = st.radio("Network View", ["2D Ring", "3D Orbit"], horizontal=True,
+                                    label_visibility="collapsed", key="net_view_mode")
             if graph.number_of_edges():
                 deg = dict(graph.degree(weight="weight"))
                 keep = [a for a, _ in sorted(deg.items(), key=lambda kv: kv[1],
                                              reverse=True)[:16]]
-                ring = np.linspace(np.pi / 2, np.pi / 2 + 2 * np.pi, len(keep) + 1)[:-1]
-                pos = {a: (np.cos(t), np.sin(t)) for a, t in zip(keep, ring)}
                 pairs = [(u, v, d["weight"]) for u, v, d in graph.edges(data=True)
-                         if u in pos and v in pos]
+                         if u in keep and v in keep]
                 max_w = max((w for _, _, w in pairs), default=1)
 
-                fig = go.Figure()
-                for u, v, w in pairs:
+                if net_view == "3D Orbit":
+                    sub_g = graph.subgraph(keep)
+                    pos3 = nx.spring_layout(sub_g, dim=3, seed=42, weight="weight")
+                    ex, ey, ez = [], [], []
+                    for u, v, _ in pairs:
+                        ex += [pos3[u][0], pos3[v][0], None]
+                        ey += [pos3[u][1], pos3[v][1], None]
+                        ez += [pos3[u][2], pos3[v][2], None]
+                    fig = go.Figure()
+                    fig.add_trace(go.Scatter3d(
+                        x=ex, y=ey, z=ez, mode="lines",
+                        line=dict(color="rgba(34,211,238,0.42)", width=2.5),
+                        hoverinfo="skip", showlegend=False))
+                    node_sizes = [max(9, min(22, 8 + 14 * deg[a] / max(deg[keep[0]], 1))) for a in keep]
+                    fig.add_trace(go.Scatter3d(
+                        x=[pos3[a][0] for a in keep],
+                        y=[pos3[a][1] for a in keep],
+                        z=[pos3[a][2] for a in keep],
+                        mode="markers+text",
+                        text=keep,
+                        textposition="top center",
+                        textfont=dict(size=10, color="#EDE9FE"),
+                        marker=dict(size=node_sizes, color=[deg[a] for a in keep],
+                                    colorscale=[[0, INDIGO], [0.5, VIOLET], [1, PINK]],
+                                    line=dict(color="#0D0818", width=1.5), opacity=0.95),
+                        customdata=[deg[a] for a in keep],
+                        hovertemplate="<b>%{text}</b><br>%{customdata:,} linked entries<extra></extra>",
+                        showlegend=False))
+                    fig.update_layout(
+                        height=430,
+                        margin=dict(l=0, r=0, t=8, b=8),
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        font=dict(family="Inter, sans-serif", color="#E2DDF8"),
+                        scene=dict(
+                            bgcolor="rgba(0,0,0,0)",
+                            xaxis=dict(visible=False), yaxis=dict(visible=False), zaxis=dict(visible=False),
+                            camera=dict(eye=dict(x=1.45, y=1.45, z=1.15)),
+                        ),
+                    )
+                    st.plotly_chart(fig, width="stretch")
+                else:
+                    ring = np.linspace(np.pi / 2, np.pi / 2 + 2 * np.pi, len(keep) + 1)[:-1]
+                    pos = {a: (np.cos(t), np.sin(t)) for a, t in zip(keep, ring)}
+                    fig = go.Figure()
+                    for u, v, w in pairs:
+                        fig.add_trace(go.Scatter(
+                            x=[pos[u][0], pos[v][0], None], y=[pos[u][1], pos[v][1], None],
+                            mode="lines", hoverinfo="skip", showlegend=False,
+                            line=dict(color=rgba(CYAN, 0.10 + 0.45 * w / max_w),
+                                      width=0.8 + 4.5 * w / max_w)))
                     fig.add_trace(go.Scatter(
-                        x=[pos[u][0], pos[v][0], None], y=[pos[u][1], pos[v][1], None],
-                        mode="lines", hoverinfo="skip", showlegend=False,
-                        line=dict(color=rgba(CYAN, 0.10 + 0.45 * w / max_w),
-                                  width=0.8 + 4.5 * w / max_w)))
-                fig.add_trace(go.Scatter(
-                    x=[pos[a][0] for a in keep], y=[pos[a][1] for a in keep],
-                    mode="markers", showlegend=False, hoverinfo="skip",
-                    marker=dict(size=13, color=VIOLET,
-                                line=dict(color="#0D0818", width=2))))
-                for a in keep:
-                    x, y = pos[a]
-                    fig.add_trace(go.Scatter(
-                        x=[x * 1.13], y=[y * 1.13], mode="text", text=[a],
-                        textposition="middle right" if x >= 0 else "middle left",
-                        textfont=dict(size=10.5, color="#C9C4E4"), showlegend=False,
-                        hovertemplate=f"<b>{a}</b><br>{deg[a]} linked entries<extra></extra>"))
-                fig.update_xaxes(visible=False, range=[-1.42, 1.42])
-                fig.update_yaxes(visible=False, range=[-1.30, 1.30], scaleanchor="x",
-                                 scaleratio=1)
-                fig.update_layout(hovermode="closest",
-                                  margin=dict(l=8, r=8, t=8, b=8))
-                st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
+                        x=[pos[a][0] for a in keep], y=[pos[a][1] for a in keep],
+                        mode="markers", showlegend=False, hoverinfo="skip",
+                        marker=dict(size=13, color=VIOLET,
+                                    line=dict(color="#0D0818", width=2))))
+                    for a in keep:
+                        x, y = pos[a]
+                        fig.add_trace(go.Scatter(
+                            x=[x * 1.13], y=[y * 1.13], mode="text", text=[a],
+                            textposition="middle right" if x >= 0 else "middle left",
+                            textfont=dict(size=10.5, color="#C9C4E4"), showlegend=False,
+                            hovertemplate=f"<b>{a}</b><br>{deg[a]} linked entries<extra></extra>"))
+                    fig.update_xaxes(visible=False, range=[-1.42, 1.42])
+                    fig.update_yaxes(visible=False, range=[-1.30, 1.30], scaleanchor="x",
+                                     scaleratio=1)
+                    fig.update_layout(hovermode="closest",
+                                      margin=dict(l=8, r=8, t=8, b=8))
+                    st.plotly_chart(style_fig(fig, 430, showlegend=False), width="stretch")
             else:
                 st.info("No collaborative tracks match the current filter selection.")
 
@@ -939,24 +1020,59 @@ with tab5:
 
     with right:
         with st.container(border=True):
-            section("Duration against popularity",
-                    "One dot per entry; colour marks explicit content.")
+            d_hdr, d_tog = st.columns([3, 1.5])
+            with d_hdr:
+                section("Duration against popularity",
+                        "One dot per entry; switch between 2D Scatter and 3D Matrix (Duration × Rank × Popularity).")
+            with d_tog:
+                dur_view = st.radio("Duration View", ["2D Scatter", "3D Matrix"], horizontal=True,
+                                    label_visibility="collapsed", key="dur_view_mode")
             pop_df = df.dropna(subset=["popularity"])
             if len(pop_df):
                 sample = pop_df.sample(min(len(pop_df), 5000), random_state=5)
-                fig = px.scatter(sample, x="duration_min", y="popularity",
-                                 color=sample["is_explicit"].map({True: "Explicit", False: "Clean"}),
-                                 color_discrete_map={"Explicit": PINK, "Clean": CYAN},
-                                 opacity=0.45)
-                fig.update_traces(marker=dict(size=5, line=dict(width=0)))
-                fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
-                fig.update_yaxes(title="Popularity score")
-                fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
-                                              title_text="",
-                                              bgcolor="rgba(13,8,24,.55)",
-                                              bordercolor="rgba(167,139,250,.25)",
-                                              borderwidth=1))
-                st.plotly_chart(style_fig(fig, 380), width="stretch")
+                sample_lbl = sample["is_explicit"].map({True: "Explicit", False: "Clean"})
+                if dur_view == "3D Matrix":
+                    fig = px.scatter_3d(
+                        sample,
+                        x="duration_min",
+                        y="position",
+                        z="popularity",
+                        color=sample_lbl,
+                        color_discrete_map={"Explicit": PINK, "Clean": CYAN},
+                        opacity=0.65,
+                        hover_data={"song": True, "artist": True, "duration_min": ":.2f", "position": True, "popularity": True},
+                    )
+                    fig.update_traces(marker=dict(size=3.2, line=dict(width=0)))
+                    fig.update_layout(
+                        height=380,
+                        margin=dict(l=0, r=0, t=8, b=8),
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        font=dict(family="Inter, sans-serif", color="#E2DDF8", size=11),
+                        legend=dict(orientation="h", yanchor="top", y=1.02, x=0.02, title_text="",
+                                    bgcolor="rgba(13,8,24,.6)", font=dict(color="#EDE9FE")),
+                        scene=dict(
+                            bgcolor="rgba(0,0,0,0)",
+                            xaxis=dict(title="Duration (min)", gridcolor=GRID, backgroundcolor="rgba(0,0,0,0)", color="#D6D1F0"),
+                            yaxis=dict(title="Rank (1–50)", gridcolor=GRID, backgroundcolor="rgba(0,0,0,0)", color="#D6D1F0", autorange="reversed"),
+                            zaxis=dict(title="Popularity", gridcolor=GRID, backgroundcolor="rgba(0,0,0,0)", color="#D6D1F0"),
+                            camera=dict(eye=dict(x=1.5, y=1.5, z=1.1)),
+                        ),
+                    )
+                    st.plotly_chart(fig, width="stretch")
+                else:
+                    fig = px.scatter(sample, x="duration_min", y="popularity",
+                                     color=sample_lbl,
+                                     color_discrete_map={"Explicit": PINK, "Clean": CYAN},
+                                     opacity=0.45)
+                    fig.update_traces(marker=dict(size=5, line=dict(width=0)))
+                    fig.update_xaxes(title="Duration (minutes)", range=[0, 7])
+                    fig.update_yaxes(title="Popularity score")
+                    fig.update_layout(legend=dict(orientation="h", x=0.60, y=1.0,
+                                                  title_text="",
+                                                  bgcolor="rgba(13,8,24,.55)",
+                                                  bordercolor="rgba(167,139,250,.25)",
+                                                  borderwidth=1))
+                    st.plotly_chart(style_fig(fig, 380), width="stretch")
             else:
                 st.info("No popularity data available for the active filter selection.")
 
